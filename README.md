@@ -6,8 +6,33 @@ TypeScript, bez frameworka i bez backenda — objavljena na GitHub Pages.
 - **Dnevni izazov**: isti za sve igrače (datum u zoni Europe/Zagreb), dva dijela po 60 s:
   država → zastava, pa zastava → država. Boduje se prvi pokušaj dana; ponavljanje je trening.
   Rezultat se može podijeliti (Web Share API / međuspremnik).
-- **Slobodna igra**: beskonačna, oba moda, 30 / 60 / 100 / 120 s, lokalni rekordi.
+- **Slobodna igra**: beskonačna, 30 / 60 / 100 / 120 s, kazna za netočan odgovor
+  −3 / −1 / 0 s, lokalni rekordi po kombinaciji. Tri moda:
+  država → zastava, zastava → država i **Upiši državu** (vidi dolje).
 - Svijetla i tamna tema, rad na mobitelu i desktopu (tipke 1–4), offline (service worker).
+
+## Mod "Upiši državu"
+
+Prikazana je zastava, igrač upisuje naziv bez ponuđenih odgovora (samo slobodna igra, ne
+ulazi u dnevni izazov). Enter potvrđuje, **Preskoči** / Esc preskače (kao netočno, ista
+kazna), igra se prekida gumbom ✕. Bodovi: osnovni bodovi ×1.5 (150 / 180 / 225 po razini),
+combo bonus se ne množi.
+
+Usklađivanje upisa ([src/game/matching.ts](src/game/matching.ts)):
+
+- Normalizacija: mala slova, bez dijakritika (č, ć → c, š → s, ž → z, đ → dj ili d), bez
+  interpunkcije, jedan razmak. Redoslijed riječi se ignorira ("Gvineja Ekvatorijalna").
+- Prihvaća se hrvatski naziv, engleski naziv i svi aliasi (npr. SAD, BiH, UK, Čehija,
+  Bjelokosna Obala, Mjanmar/Burma, Esvatini/Svazi…).
+- Tipfeleri (Damerau–Levenshtein): dopuštena udaljenost ovisi o duljini naziva — do 4 slova
+  0, 5–8 slova 1, više od 8 slova 2. Prihvaća se samo ako je najbliža država jedinstvena;
+  točan naziv druge države nikad nije tipfeler (Austrija ≠ Australija, Iran ≠ Irak).
+- Dvosmislen upis ("Koreja", ili tipfeler jednako blizu dvjema državama, npr. "Malvi")
+  ne kažnjava se — igra traži **Preciziraj**.
+- **"Kongo" = Republika Kongo** (hrvatski kratki naziv). DR Kongo traži "DR Kongo", "DRK",
+  "Demokratska Republika Kongo", "Kongo-Kinshasa" ili "Zair".
+
+Usklađivač se učitava lazy (zaseban chunk) tek kad počne ovaj mod.
 
 ## Pokretanje
 
@@ -36,8 +61,11 @@ node scripts/build-data.mjs --reset-tiers
 ```
 
 - Skup: 193 članice UN-a + Vatikan, Palestina, Kosovo, Tajvan (197).
-- Hrvatski nazivi: ručno u [scripts/data/names-hr.mjs](scripts/data/names-hr.mjs);
+- Hrvatski nazivi i aliasi: ručno u [scripts/data/names-hr.mjs](scripts/data/names-hr.mjs);
   nazivi za provjeru u [docs/TODO-nazivi.md](docs/TODO-nazivi.md).
+- Dvosmisleni upisi (→ "Preciziraj"): [scripts/data/ambiguous.mjs](scripts/data/ambiguous.mjs)
+  → `src/data/ambiguous.json`. Test pada ako dvije države dijele normalizirani naziv koji
+  tamo nije naveden.
 - Gotovo identične zastave (twins): [scripts/data/twins.mjs](scripts/data/twins.mjs).
 - Razine poznatosti (tier 1/2/3 → ×1.0 / ×1.2 / ×1.5): uređuj izravno
   `src/data/tiers.json`. Ponovno pokretanje skripte **ne prebrisuje** postojeće vrijednosti.

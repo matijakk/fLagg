@@ -98,4 +98,11 @@ describe('createEndlessSource', () => {
       expect(window).not.toContain(seq[i]);
     }
   });
+
+  it('typeName: bez ponuđenih odgovora, svi kroz špil', () => {
+    const src = createEndlessSource(pool, 'typeName', mulberry32(4));
+    const qs = Array.from({ length: countries.length }, () => src.next()!);
+    expect(qs.every((q) => q.mode === 'typeName' && q.options.length === 0)).toBe(true);
+    expect(new Set(qs.map((q) => q.answer)).size).toBe(countries.length);
+  });
 });

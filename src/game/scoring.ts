@@ -1,4 +1,4 @@
-import type { Tier } from './types';
+import type { Mode, Tier } from './types';
 
 export const TIER_MULTIPLIER: Readonly<Record<Tier, number>> = { 1: 1.0, 2: 1.2, 3: 1.5 };
 export const BASE_POINTS = 100;
@@ -11,8 +11,15 @@ export const COMBO_THRESHOLD = 3;
 export const COMBO_STEP = 10;
 export const COMBO_MAX = 50;
 
-export function basePoints(tier: Tier): number {
-  return Math.round(BASE_POINTS * TIER_MULTIPLIER[tier]);
+/** Množi osnovne bodove (ne combo). Upisivanje je teže jer nema ponuđenih odgovora. */
+export const MODE_MULTIPLIER: Readonly<Record<Mode, number>> = {
+  nameToFlag: 1,
+  flagToName: 1,
+  typeName: 1.5,
+};
+
+export function basePoints(tier: Tier, modeMultiplier = 1): number {
+  return Math.round(BASE_POINTS * TIER_MULTIPLIER[tier] * modeMultiplier);
 }
 
 /** streak = broj uzastopnih točnih uključujući trenutni. */
@@ -33,12 +40,13 @@ export function applyAnswer(
   state: ScoreState,
   correct: boolean,
   tier: Tier,
+  modeMultiplier = 1,
 ): { state: ScoreState; points: number } {
   if (!correct) {
     return { state: { ...state, streak: 0, wrong: state.wrong + 1 }, points: 0 };
   }
   const streak = state.streak + 1;
-  const points = basePoints(tier) + comboBonus(streak);
+  const points = basePoints(tier, modeMultiplier) + comboBonus(streak);
   return {
     state: { score: state.score + points, streak, correct: state.correct + 1, wrong: state.wrong },
     points,

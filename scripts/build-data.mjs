@@ -14,10 +14,12 @@ import { fileURLToPath } from 'node:url';
 import { NAMES_HR, UNSURE } from './data/names-hr.mjs';
 import { TWIN_GROUPS, TWIN_CANDIDATES } from './data/twins.mjs';
 import { EXTRA_CODES, POPULATION_OVERRIDES, REGION_OVERRIDES } from './data/overrides.mjs';
+import { AMBIGUOUS } from './data/ambiguous.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const OUT_COUNTRIES = join(ROOT, 'src/data/countries.json');
 const OUT_TIERS = join(ROOT, 'src/data/tiers.json');
+const OUT_AMBIGUOUS = join(ROOT, 'src/data/ambiguous.json');
 const OUT_FLAGS = join(ROOT, 'public/flags');
 const OUT_TODO = join(ROOT, 'docs/TODO-nazivi.md');
 
@@ -125,6 +127,12 @@ async function main() {
   for (const [code] of twins) {
     if (!codes.has(code)) errors.push(`twins kod ${code} nije u skupu država`);
   }
+  for (const [term, list] of Object.entries(AMBIGUOUS)) {
+    if (list.length < 2) errors.push(`Dvosmislen upis "${term}" mora imati barem 2 države`);
+    for (const code of list) {
+      if (!codes.has(code)) errors.push(`Dvosmislen upis "${term}": kod ${code} nije u skupu država`);
+    }
+  }
   const regions = new Set(['africa', 'americas', 'asia', 'europe', 'oceania']);
   for (const c of countries) {
     if (!regions.has(c.region)) errors.push(`Nepoznata regija ${c.region} za ${c.code}`);
@@ -164,6 +172,7 @@ async function main() {
   await mkdir(dirname(OUT_COUNTRIES), { recursive: true });
   await writeFile(OUT_COUNTRIES, JSON.stringify(countries, null, 2) + '\n');
   await writeFile(OUT_TIERS, JSON.stringify(nextTiers, null, 2) + '\n');
+  await writeFile(OUT_AMBIGUOUS, JSON.stringify(AMBIGUOUS, null, 2) + '\n');
 
   // TODO dokument
   const name = (code) => countries.find((c) => c.code === code)?.nameHr ?? code;

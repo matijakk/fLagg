@@ -93,3 +93,49 @@ describe('GameEngine', () => {
     expect(pts).toEqual([100, 100, 100, 110, 120]);
   });
 });
+
+describe('GameEngine — typeName', () => {
+  function typed(n = 5) {
+    let t = 0;
+    const engine = new GameEngine({
+      source: createArraySource(
+        Array.from({ length: n }, (_, i): Question => ({ mode: 'typeName', answer: `c${i}`, options: [] })),
+      ),
+      durationMs: 30_000,
+      penaltyMs: 3000,
+      tierOf: () => 1,
+      now: () => t,
+    });
+    engine.start();
+    return engine;
+  }
+
+  it('×1.5 na osnovne bodove, combo bez množenja', () => {
+    const engine = typed();
+    const pts: number[] = [];
+    for (let i = 0; i < 4; i++) {
+      pts.push(engine.answer(`c${i}`, `upis ${i}`)!.points);
+      engine.advance();
+    }
+    expect(pts).toEqual([150, 150, 150, 160]);
+    expect(engine.answers[0]).toEqual({ code: 'c0', pickedCode: 'c0', correct: true, points: 150, typed: 'upis 0' });
+  });
+
+  it('neprepoznat upis je netočan s kaznom i pamti upis', () => {
+    const engine = typed();
+    expect(engine.answer('', 'Atlantida')).toMatchObject({ correct: false, points: 0 });
+    expect(engine.timeLeftMs()).toBe(27_000);
+    expect(engine.answers[0]).toMatchObject({ pickedCode: '', typed: 'Atlantida', correct: false });
+  });
+
+  it('preskakanje = netočno, ista kazna, resetira niz', () => {
+    const engine = typed();
+    engine.answer('c0', 'x');
+    engine.advance();
+    expect(engine.skip()).toMatchObject({ correct: false, points: 0, answer: 'c1' });
+    expect(engine.timeLeftMs()).toBe(27_000);
+    expect(engine.score.streak).toBe(0);
+    expect(engine.answers[1]).toEqual({ code: 'c1', pickedCode: '', correct: false, points: 0, skipped: true });
+    expect(engine.skip()).toBeNull(); // tijekom feedbacka
+  });
+});

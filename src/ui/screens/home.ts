@@ -91,7 +91,7 @@ export const homeScreen: Screen = (root) => {
         { class: 'block', 'aria-labelledby': 'free-title' },
         h('p', { class: 'eyebrow' }, 'Slobodna igra'),
         h('h2', { class: 'title', id: 'free-title' }, 'Vježbaj koliko želiš'),
-        h('p', { class: 'lede' }, 'Oba moda, od 30 do 120 sekundi. Pamte se rekordi za svaku kombinaciju.'),
+        h('p', { class: 'lede' }, 'Tri moda, uključujući upisivanje naziva, od 30 do 120 sekundi. Pamte se rekordi za svaku kombinaciju.'),
         h('a', { class: 'btn btn--block', href: '#/setup' }, 'Postavi igru'),
       ),
       h(

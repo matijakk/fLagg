@@ -4,16 +4,19 @@ import type { Mode } from './game/types';
 export const MODE_LABEL: Record<Mode, string> = {
   nameToFlag: 'Država → zastava',
   flagToName: 'Zastava → država',
+  typeName: 'Upiši državu',
 };
 
 export const MODE_HINT: Record<Mode, string> = {
   nameToFlag: 'Vidiš naziv države, biraš jednu od četiri zastave.',
   flagToName: 'Vidiš zastavu, biraš jedan od četiri naziva.',
+  typeName: 'Vidiš zastavu i sam upisuješ naziv — bez ponuđenih odgovora.',
 };
 
 export const MODE_PROMPT: Record<Mode, string> = {
   nameToFlag: 'Koja je zastava?',
   flagToName: 'Koja je ovo država?',
+  typeName: 'Koja je ovo država?',
 };
 
 /** Kazna za netočan odgovor: "−3 s" / "bez kazne". */

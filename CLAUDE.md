@@ -14,9 +14,18 @@ UI tekstovi su na hrvatskom (`src/strings.ts`). Node se na ovom računalu nalazi
   - `rng.ts` mulberry32 + FNV-1a hash; `questions.ts` pitanja i distraktori
     (1–2 iz iste regije, nikad twins par); `scoring.ts` bodovanje;
     `daily.ts` dnevni izazov (seed = `fLagg:<YYYY-MM-DD Zagreb>:<dio>`);
-    `engine.ts` stanje igre s injektiranim satom.
+    `engine.ts` stanje igre s injektiranim satom (`answer(picked, typed?)`, `skip()`);
+    `matching.ts` usklađivanje upisanog naziva (normalizacija, OSA Damerau–Levenshtein,
+    tolerancija po duljini kandidata, redoslijed riječi ignoriran, 'ambiguous' → Preciziraj).
+- Modovi: `nameToFlag`, `flagToName`, `typeName` ("Upiši državu" — samo slobodna igra,
+  NE dnevni izazov; ×1.5 na osnovne bodove preko `MODE_MULTIPLIER`, combo se ne množi).
+  U `typeName` Esc = preskoči (igra se prekida s ✕), tipke 1–4 se ne presreću; input je
+  jedan element kroz cijelu igru (fokus/tipkovnica ne skaču).
 - `src/data/` — `countries.json` (generirano), `tiers.json` (ručno uređivo),
-  `index.ts` tipizirani pristup (`pool`, `tierOf`, `nameOf`, `flagUrl`).
+  `ambiguous.json` (generirano iz `scripts/data/ambiguous.mjs`),
+  `index.ts` tipizirani pristup (`pool`, `tierOf`, `nameOf`, `flagUrl`),
+  `matcher.ts` usklađivač nad stvarnim podacima — **učitava se lazy** (`import()` iz
+  `game.ts`). Nove veće podatke (karta, činjenice) također učitavati lazy.
 - `src/storage/` — `ResultsStore` je **async interfejs** (budući Supabase);
   `LocalResultsStore` nad localStorage (ključevi `flagg:v1:*`); `prefs.ts` sinkrone
   postavke (tema, zadnji mod/timer). Instanca je u `src/app.ts`.
@@ -29,7 +38,11 @@ UI tekstovi su na hrvatskom (`src/strings.ts`). Node se na ovom računalu nalazi
 ## Konvencije
 - Determinizam dnevnog izazova: ne mijenjati `rng.ts`, `makeQuestion` ni redoslijed
   poziva rng-a bez svjesne odluke — to mijenja izazov za sve datume.
-  Dnevni izazov ne ovisi o `tiers.json`.
+  Dnevni izazov ne ovisi o `tiers.json` ni aliasima. `daily.test.ts` zaključava otisak
+  izazova za fiksne datume — ako padne, promjena izazova mora biti svjesna odluka.
+- Aliasi: `scripts/data/names-hr.mjs`; dvosmisleni upisi: `scripts/data/ambiguous.mjs`.
+  "Kongo" = Republika Kongo (cg); DR Kongo traži "DR"/"Demokratska". `matching.test.ts`
+  pada ako dvije države dijele normalizirani naziv koji nije u `ambiguous.mjs`.
 - Bodovanje samo u `scoring.ts`; svaka promjena → ažuriraj `scoring.test.ts`.
 - Kazna za netočan odgovor: dnevni izazov `DAILY_PENALTY_SEC` = 1 s (`daily.ts`);
   slobodna igra bira iz `PENALTIES` (3/1/0 s). Rekordi su po (mod, vrijeme, kazna),
@@ -40,7 +53,7 @@ UI tekstovi su na hrvatskom (`src/strings.ts`). Node se na ovom računalu nalazi
   serif za naslove i brojeve, bez gradijenata i velikih sjena. Animacije ≤ 200 ms.
   Tokeni u `src/styles/tokens.css`.
 - Zastave: `<img>` u okviru 3:2, `object-fit: contain`, rub kao `drop-shadow`.
-- Budžet: JS+CSS < 300 KB gzip (trenutno ~21 KB).
+- Budžet: JS+CSS < 300 KB gzip (trenutno ~24 KB početno + ~1 KB lazy matcher).
 
 ## Naredbe
 `npm run dev` · `npm test` · `npm run build` · `npm run data`

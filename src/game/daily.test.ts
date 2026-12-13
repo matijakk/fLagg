@@ -2,12 +2,19 @@ import { describe, expect, it } from 'vitest';
 import countriesJson from '../data/countries.json';
 import { DAILY_QUESTIONS_PER_PART, generateDaily, zagrebDate } from './daily';
 import { createPool } from './questions';
+import { hashString } from './rng';
 import type { Country } from './types';
 
 const countries = countriesJson as Country[];
 const pool = createPool(countries);
 
 describe('generateDaily', () => {
+  it('zaključan izazov za fiksne datume (promjena = svjesna odluka, vidi CLAUDE.md)', () => {
+    const fingerprint = (date: string) =>
+      hashString(JSON.stringify(generateDaily(date, pool).parts.map((p) => p.questions)));
+    expect([fingerprint('2026-12-13'), fingerprint('2027-01-01')]).toEqual([4176908226, 2176620262]);
+  });
+
   it('isti datum uvijek daje isti izazov', () => {
     const a = generateDaily('2026-12-13', pool);
     const b = generateDaily('2026-12-13', pool);

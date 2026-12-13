@@ -1,4 +1,4 @@
-import { applyAnswer, initialScore, type ScoreState } from './scoring';
+import { applyAnswer, initialScore, MODE_MULTIPLIER, type ScoreState } from './scoring';
 import type { AnswerRecord, Question, QuestionSource, Tier } from './types';
 
 export type Phase = 'ready' | 'question' | 'feedback' | 'over';
@@ -49,14 +49,32 @@ export class GameEngine {
     return Math.max(0, this.endAt - this.now());
   }
 
-  answer(picked: string): AnswerOutcome | null {
+  /**
+   * picked = kod odabrane/prepoznate države ('' = nije prepoznata).
+   * typed = upisani tekst (samo mod typeName).
+   */
+  answer(picked: string, typed?: string): AnswerOutcome | null {
+    return this.resolve(picked, typed === undefined ? {} : { typed });
+  }
+
+  /** Preskakanje (typeName): računa se kao netočan odgovor, ista kazna. */
+  skip(): AnswerOutcome | null {
+    return this.resolve('', { skipped: true });
+  }
+
+  private resolve(picked: string, extra: { typed?: string; skipped?: boolean }): AnswerOutcome | null {
     if (this.phase !== 'question' || !this.question) return null;
     if (this.tick()) return null;
     const q = this.question;
-    const correct = picked === q.answer;
-    const { state, points } = applyAnswer(this.score, correct, this.opts.tierOf(q.answer));
+    const correct = !extra.skipped && picked === q.answer;
+    const { state, points } = applyAnswer(
+      this.score,
+      correct,
+      this.opts.tierOf(q.answer),
+      MODE_MULTIPLIER[q.mode],
+    );
     this.score = state;
-    this.answers.push({ code: q.answer, pickedCode: picked, correct, points });
+    this.answers.push({ code: q.answer, pickedCode: picked, correct, points, ...extra });
     if (!correct) this.endAt -= this.opts.penaltyMs;
     this.phase = 'feedback';
     return { correct, points, answer: q.answer, picked };

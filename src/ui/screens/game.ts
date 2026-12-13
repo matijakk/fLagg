@@ -4,16 +4,20 @@ import { generateDaily } from '../../game/daily';
 import { GameEngine, type AnswerOutcome } from '../../game/engine';
 import { createArraySource, createEndlessSource } from '../../game/questions';
 import { mulberry32, randomSeed } from '../../game/rng';
-import { comboBonus, type PenaltySec } from '../../game/scoring';
+import type { MatchResult } from '../../game/matching';
+import { comboBonus, MODE_MULTIPLIER, type PenaltySec } from '../../game/scoring';
 import type { Mode, QuestionSource } from '../../game/types';
 import { navigate, type Screen } from '../../router';
 import { buildDailyResult, type PartResult } from '../../storage/ResultsStore';
 import { MODE_HINT, MODE_LABEL, MODE_PROMPT, penaltyLabel, penaltySpoken } from '../../strings';
 import { h, icon, ICONS } from '../dom';
+import { toast } from '../components/chrome';
 import { flagImg, flagsFor, preloadFlags } from '../components/flag';
 
 const FEEDBACK_OK_MS = 250;
 const FEEDBACK_WRONG_MS = 600;
+/** typeName: točan naziv treba stići pročitati */
+const FEEDBACK_TYPED_WRONG_MS = 900;
 const TIME_UP_MS = 700;
 const WARN_BELOW_MS = 10_000;
 const PRELOAD_AHEAD = 3;
@@ -67,6 +71,19 @@ export const gameScreen: Screen = (root) => {
   let options: HTMLButtonElement[] = [];
   let done = false;
 
+  // --- mod "Upiši državu": usklađivač se učitava lazy, tek kad zatreba ---
+  type Matcher = (input: string) => MatchResult;
+  let matcher: Matcher | null = null;
+  let matcherLoad: Promise<Matcher> | null = null;
+  const loadMatcher = (): Promise<Matcher> =>
+    (matcherLoad ??= import('../../data/matcher').then(
+      (m) => (matcher = m.matchCountry),
+      (err: unknown) => {
+        matcherLoad = null;
+        throw err;
+      },
+    ));
+
   // --- HUD ---
   const scoreEl = h('span', { class: 'hud__score num' }, '0');
   const comboEl = h('span', { class: 'hud__combo' });
@@ -77,6 +94,52 @@ export const gameScreen: Screen = (root) => {
   const timebar = h('div', { class: 'timebar', 'aria-hidden': 'true' }, barFill);
   const stage = h('main', { class: 'stage', id: 'main' });
   const live = h('p', { class: 'sr-only', 'aria-live': 'polite' });
+
+  // Polje za upis: isti element kroz cijelu igru (nikad se ne skida iz DOM-a između
+  // pitanja), pa ostaje fokusirano i tipkovnica na mobitelu ne skače.
+  const typePrompt = h('div', { class: 'prompt' });
+  const typeInput = h('input', {
+    class: 'type-input',
+    type: 'text',
+    name: 'country',
+    'aria-label': 'Naziv države',
+    placeholder: 'Naziv države',
+    autocomplete: 'off',
+    autocorrect: 'off',
+    autocapitalize: 'off',
+    spellcheck: 'false',
+    enterkeyhint: 'done',
+    oninput: () => {
+      if (typeMsg.classList.contains('is-hint')) setTypeMsg('');
+    },
+  });
+  const typeMsg = h('p', { class: 'type-msg', 'aria-hidden': 'true' });
+  /** tap na gumb ne smije maknuti fokus s polja (inače se tipkovnica zatvori) */
+  const keepFocus = (e: Event) => e.preventDefault();
+  const typeForm = h(
+    'form',
+    {
+      class: 'type-form',
+      autocomplete: 'off',
+      novalidate: true,
+      onsubmit: (e: Event) => {
+        e.preventDefault();
+        submitTyped();
+      },
+    },
+    typeInput,
+    typeMsg,
+    h(
+      'div',
+      { class: 'type-actions' },
+      h('button', { class: 'btn', type: 'button', onpointerdown: keepFocus, onmousedown: keepFocus, onclick: () => skipTyped() }, 'Preskoči'),
+      h('button', { class: 'btn btn--primary', type: 'submit', onpointerdown: keepFocus, onmousedown: keepFocus }, 'Potvrdi'),
+    ),
+  );
+  const setTypeMsg = (text: string, tone?: 'is-hint' | 'is-ok' | 'is-bad') => {
+    typeMsg.textContent = text;
+    typeMsg.className = `type-msg${tone ? ` ${tone}` : ''}`;
+  };
 
   const hud = h(
     'header',
@@ -152,8 +215,12 @@ export const gameScreen: Screen = (root) => {
     renderScore();
     preloadUpcoming();
 
+    const typing = plan.mode === 'typeName';
+    if (typing) loadMatcher().catch(() => toast('Učitavanje nije uspjelo — provjeri vezu.'));
     const startBtn = h('button', { class: 'btn btn--primary btn--block', type: 'button', onclick: startPart }, 'Kreni');
     const prev = results[idx - 1];
+    const rule = (label: string, value: string) =>
+      h('li', null, h('span', null, label), h('span', { class: 'num' }, value));
     stage.replaceChildren(
       h(
         'section',
@@ -170,13 +237,19 @@ export const gameScreen: Screen = (root) => {
         h(
           'ul',
           { class: 'rules' },
-          h('li', null, h('span', null, 'Vrijeme'), h('span', { class: 'num' }, `${plan.durationSec} s`)),
-          h('li', null, h('span', null, 'Netočan odgovor'), h('span', { class: 'num' }, penaltyLabel(plan.penaltySec))),
-          h('li', null, h('span', null, 'Niz od 4+ točnih'), h('span', { class: 'num' }, 'do +50')),
+          rule('Vrijeme', `${plan.durationSec} s`),
+          rule(typing ? 'Netočno ili preskočeno' : 'Netočan odgovor', penaltyLabel(plan.penaltySec)),
+          typing ? rule('Bodovi za točan odgovor', `×${MODE_MULTIPLIER[plan.mode]}`) : null,
+          typing ? rule('Dvosmislen upis', 'preciziraj, bez kazne') : null,
+          rule('Niz od 4+ točnih', 'do +50'),
         ),
         prev ? h('p', { class: 'note' }, `Dio ${idx}: ${prev.score} bodova, ${prev.correct} točnih.`) : null,
         startBtn,
-        h('p', { class: 'hint-keys' }, 'Enter za početak · tipke 1–4 za odgovore'),
+        h(
+          'p',
+          { class: 'hint-keys' },
+          typing ? 'Enter potvrđuje · Esc preskače' : 'Enter za početak · tipke 1–4 za odgovore',
+        ),
       ),
     );
     startBtn.focus();
@@ -184,6 +257,11 @@ export const gameScreen: Screen = (root) => {
 
   function startPart() {
     if (!engine || engine.phase !== 'ready') return;
+    if (plans[idx].mode === 'typeName' && !matcher) {
+      // obično je već učitan tijekom intra; inače pričekaj pa kreni
+      loadMatcher().then(startPart, () => toast('Učitavanje nije uspjelo — provjeri vezu.'));
+      return;
+    }
     engine.start();
     renderQuestion();
     const loop = () => {
@@ -202,6 +280,10 @@ export const gameScreen: Screen = (root) => {
     const q = engine?.question;
     if (!q) return;
     preloadUpcoming();
+    if (q.mode === 'typeName') {
+      renderTypedQuestion(q.answer);
+      return;
+    }
     const choose = (code: string) => () => answer(code);
 
     let prompt: HTMLElement;
@@ -260,22 +342,82 @@ export const gameScreen: Screen = (root) => {
     if (out.correct) {
       live.textContent = `Točno, plus ${out.points}.`;
     } else {
-      const pen = plans[idx].penaltySec;
-      live.textContent = `Netočno. Točan odgovor: ${nameOf(out.answer)}.${penaltySpoken(pen)}`;
-      if (pen > 0) {
-        flash(penaltyEl);
-        renderTime();
-      }
+      live.textContent = `Netočno. Točan odgovor: ${nameOf(out.answer)}.${penaltySpoken(plans[idx].penaltySec)}`;
+      showPenalty();
     }
-    timer = window.setTimeout(
-      () => {
-        if (!engine) return;
-        engine.advance();
-        if (engine.phase === 'over') timeUp();
-        else renderQuestion();
-      },
-      out.correct ? FEEDBACK_OK_MS : FEEDBACK_WRONG_MS,
+    advanceAfter(out.correct ? FEEDBACK_OK_MS : FEEDBACK_WRONG_MS);
+  };
+
+  const showPenalty = () => {
+    if (plans[idx].penaltySec > 0) {
+      flash(penaltyEl);
+      renderTime();
+    }
+  };
+
+  const advanceAfter = (ms: number) => {
+    timer = window.setTimeout(() => {
+      if (!engine) return;
+      engine.advance();
+      if (engine.phase === 'over') timeUp();
+      else renderQuestion();
+    }, ms);
+  };
+
+  // --- mod "Upiši državu" ---
+  const renderTypedQuestion = (code: string) => {
+    typePrompt.replaceChildren(
+      h('p', { class: 'eyebrow' }, MODE_PROMPT.typeName),
+      flagImg(code, 'Zastava koju treba prepoznati', 'flag--lg'),
     );
+    typeInput.value = '';
+    typeInput.readOnly = false;
+    typeInput.classList.remove('is-correct', 'is-wrong');
+    setTypeMsg('');
+    options = [];
+    stage.classList.remove('is-locked');
+    // polje se ne premješta između pitanja — samo zastava se mijenja
+    if (typeForm.parentNode !== stage) stage.replaceChildren(typePrompt, typeForm);
+    if (document.activeElement !== typeInput) typeInput.focus({ preventScroll: true });
+  };
+
+  const submitTyped = () => {
+    if (!engine || engine.phase !== 'question' || !matcher) return;
+    const text = typeInput.value;
+    if (!text.trim()) return;
+    const res = matcher(text);
+    if (res.kind === 'ambiguous') {
+      // ne kažnjava se: igrač dopunjava upis
+      setTypeMsg('Preciziraj — upis odgovara više država.', 'is-hint');
+      live.textContent = 'Preciziraj, upis odgovara više država.';
+      return;
+    }
+    const out = engine.answer(res.kind === 'match' ? res.code : '', text);
+    if (out) typedFeedback(out, false);
+  };
+
+  const skipTyped = () => {
+    const out = engine?.phase === 'question' ? engine.skip() : null;
+    if (out) typedFeedback(out, true);
+  };
+
+  const typedFeedback = (out: AnswerOutcome, skipped: boolean) => {
+    typeInput.readOnly = true;
+    stage.classList.add('is-locked');
+    renderScore(out);
+    const name = nameOf(out.answer);
+    if (out.correct) {
+      typeInput.classList.add('is-correct');
+      setTypeMsg(`Točno — ${name}`, 'is-ok');
+      live.textContent = `Točno, ${name}, plus ${out.points}.`;
+    } else {
+      const what = skipped ? 'Preskočeno' : 'Netočno';
+      typeInput.classList.add('is-wrong');
+      setTypeMsg(`${what} — točno je ${name}`, 'is-bad');
+      live.textContent = `${what}. Točan odgovor: ${name}.${penaltySpoken(plans[idx].penaltySec)}`;
+      showPenalty();
+    }
+    advanceAfter(out.correct ? FEEDBACK_OK_MS : FEEDBACK_TYPED_WRONG_MS);
   };
 
   const timeUp = () => {
@@ -284,6 +426,7 @@ export const gameScreen: Screen = (root) => {
     clearTimeout(timer);
     renderTime();
     stage.classList.add('is-locked');
+    typeInput.readOnly = true;
     const outOfQuestions = engine.timeLeftMs() > 0;
     stage.append(
       h('div', { class: 'timeup', role: 'status' }, outOfQuestions ? 'Kraj pitanja' : 'Vrijeme!'),
@@ -347,11 +490,18 @@ export const gameScreen: Screen = (root) => {
 
   const onKey = (e: KeyboardEvent) => {
     if (e.metaKey || e.ctrlKey || e.altKey) return;
+    const typing = plans[idx]?.mode === 'typeName';
     if (e.key === 'Escape') {
+      // u modu upisivanja Esc preskače pitanje; igra se prekida gumbom ✕
+      if (typing && engine && engine.phase !== 'ready') {
+        e.preventDefault();
+        skipTyped();
+        return;
+      }
       exit();
       return;
     }
-    if (engine?.phase === 'question' && /^[1-4]$/.test(e.key)) {
+    if (!typing && engine?.phase === 'question' && /^[1-4]$/.test(e.key)) {
       e.preventDefault();
       options[Number(e.key) - 1]?.click();
     }

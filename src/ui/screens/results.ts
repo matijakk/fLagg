@@ -22,6 +22,13 @@ function statRow(correct: number, wrong: number): HTMLElement {
   );
 }
 
+/** "odabrano: X" (ponuđeni odgovori), "upisano: „…"" ili "preskočeno" (upisivanje). */
+function pickedLabel(a: AnswerRecord): string {
+  if (a.skipped) return 'preskočeno';
+  if (a.typed !== undefined) return `upisano: „${a.typed.trim()}“`;
+  return `odabrano: ${nameOf(a.pickedCode)}`;
+}
+
 function missedList(answers: AnswerRecord[]): HTMLElement | null {
   const missed = answers.filter((a) => !a.correct);
   if (!missed.length) return null;
@@ -41,7 +48,7 @@ function missedList(answers: AnswerRecord[]): HTMLElement | null {
             'div',
             { class: 'missed__text' },
             h('span', { class: 'missed__name' }, nameOf(a.code)),
-            h('span', { class: 'missed__picked' }, `odabrano: ${nameOf(a.pickedCode)}`),
+            h('span', { class: 'missed__picked' }, pickedLabel(a)),
           ),
         ),
       ),

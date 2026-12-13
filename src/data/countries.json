@@ -356,7 +356,9 @@
     "nameEn": "DR Congo",
     "aliases": [
       "DR Kongo",
+      "DRK",
       "Kongo-Kinshasa",
+      "Zair",
       "Kongo, Demokratska Republika"
     ],
     "region": "africa",
@@ -382,7 +384,8 @@
     "nameEn": "Congo",
     "aliases": [
       "Republika Kongo",
-      "Kongo-Brazzaville"
+      "Kongo-Brazzaville",
+      "Congo"
     ],
     "region": "africa",
     "subregion": "Middle Africa",
@@ -407,6 +410,7 @@
     "nameEn": "Ivory Coast",
     "aliases": [
       "Côte d'Ivoire",
+      "Bjelokosna Obala",
       "Republika Côte d'Ivoire"
     ],
     "region": "africa",
@@ -497,6 +501,8 @@
     "aliases": [
       "Zelenortski Otoci",
       "Cabo Verde",
+      "Capo Verde",
+      "Kabo Verde",
       "Republika Cabo Verde"
     ],
     "region": "africa",
@@ -521,7 +527,9 @@
     "nameHr": "Češka",
     "nameEn": "Czechia",
     "aliases": [
-      "Češka Republika"
+      "Češka Republika",
+      "Čehija",
+      "Czechia"
     ],
     "region": "europe",
     "subregion": "Central Europe",
@@ -580,7 +588,9 @@
     "code": "do",
     "nameHr": "Dominikanska Republika",
     "nameEn": "Dominican Republic",
-    "aliases": [],
+    "aliases": [
+      "Dominikana"
+    ],
     "region": "americas",
     "subregion": "Caribbean",
     "population": 11520487,
@@ -818,8 +828,8 @@
     "nameHr": "Ekvatorska Gvineja",
     "nameEn": "Equatorial Guinea",
     "aliases": [
-      "Republika Ekvatorska Gvineja",
-      "Ekvatorijalna Gvineja"
+      "Ekvatorijalna Gvineja",
+      "Republika Ekvatorska Gvineja"
     ],
     "region": "africa",
     "subregion": "Middle Africa",
@@ -855,6 +865,7 @@
     "nameHr": "Gvineja Bisau",
     "nameEn": "Guinea-Bissau",
     "aliases": [
+      "Gvineja Bissau",
       "Republika Gvineja Bisau"
     ],
     "region": "africa",
@@ -1134,6 +1145,7 @@
     "nameHr": "Sveti Kristofor i Nevis",
     "nameEn": "Saint Kitts and Nevis",
     "aliases": [
+      "Sveti Kitts i Nevis",
       "Federacija Sv.Kristofora i Nevisa",
       "Sveti Kristof i Nevis"
     ],
@@ -1148,6 +1160,7 @@
     "nameEn": "North Korea",
     "aliases": [
       "DNR Koreja",
+      "DNRK",
       "Demokratska Narodna Republika Koreja"
     ],
     "region": "asia",
@@ -1397,6 +1410,7 @@
     "nameHr": "Maršalovi Otoci",
     "nameEn": "Marshall Islands",
     "aliases": [
+      "Marshallovi Otoci",
       "Republika Maršalovi Otoci"
     ],
     "region": "oceania",
@@ -1437,6 +1451,7 @@
     "nameHr": "Mijanmar",
     "nameEn": "Myanmar",
     "aliases": [
+      "Mjanmar",
       "Burma",
       "Republika Unije Mijanmar"
     ],
@@ -1708,6 +1723,7 @@
     "nameHr": "Papua Nova Gvineja",
     "nameEn": "Papua New Guinea",
     "aliases": [
+      "PNG",
       "Nezavisna Država Papui Novoj Gvineji"
     ],
     "region": "oceania",
@@ -2052,6 +2068,8 @@
     "nameHr": "Sveti Toma i Princip",
     "nameEn": "São Tomé and Príncipe",
     "aliases": [
+      "Sveti Toma i Prinsipe",
+      "Sao Tome i Principe",
       "Demokratska Republika São Tome i Principe"
     ],
     "region": "africa",
@@ -2097,6 +2115,7 @@
     "nameEn": "Eswatini",
     "aliases": [
       "Svazi",
+      "Svaziland",
       "Kraljevina eSwatini"
     ],
     "region": "africa",
@@ -2295,6 +2314,8 @@
       "SAD",
       "Amerika",
       "USA",
+      "Sjedinjene Države",
+      "Kurcina",
       "Sjedinjene Države Amerike"
     ],
     "region": "americas",
@@ -2432,7 +2453,8 @@
     "nameHr": "Južnoafrička Republika",
     "nameEn": "South Africa",
     "aliases": [
-      "JAR"
+      "JAR",
+      "Južna Afrika"
     ],
     "region": "africa",
     "subregion": "Southern Africa",

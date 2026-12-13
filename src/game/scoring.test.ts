@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { accuracy, applyAnswer, basePoints, comboBonus, initialScore } from './scoring';
+import { accuracy, applyAnswer, basePoints, comboBonus, initialScore, MODE_MULTIPLIER } from './scoring';
 
 describe('basePoints', () => {
   it('množi 100 s multiplikatorom tiera', () => {
@@ -53,6 +53,33 @@ describe('applyAnswer', () => {
     let s = initialScore();
     for (let i = 0; i < 3; i++) s = applyAnswer(s, true, 3).state;
     expect(applyAnswer(s, true, 3).points).toBe(160);
+  });
+});
+
+describe('mod "Upiši državu" (×1.5)', () => {
+  it('multiplikator moda: ×1 za ponuđene odgovore, ×1.5 za upisivanje', () => {
+    expect(MODE_MULTIPLIER).toEqual({ nameToFlag: 1, flagToName: 1, typeName: 1.5 });
+  });
+
+  it('osnovni bodovi po tieru: 150 / 180 / 225', () => {
+    expect([1, 2, 3].map((t) => basePoints(t as 1 | 2 | 3, MODE_MULTIPLIER.typeName))).toEqual([150, 180, 225]);
+  });
+
+  it('combo se NE množi: 4. uzastopni tier-1 = 150 + 10', () => {
+    let s = initialScore();
+    const pts: number[] = [];
+    for (let i = 0; i < 5; i++) {
+      const r = applyAnswer(s, true, 1, MODE_MULTIPLIER.typeName);
+      s = r.state;
+      pts.push(r.points);
+    }
+    expect(pts).toEqual([150, 150, 150, 160, 170]);
+  });
+
+  it('netočno i dalje 0 bodova i reset niza', () => {
+    const { state, points } = applyAnswer({ score: 300, streak: 2, correct: 2, wrong: 0 }, false, 1, 1.5);
+    expect(points).toBe(0);
+    expect(state).toEqual({ score: 300, streak: 0, correct: 2, wrong: 1 });
   });
 });
 

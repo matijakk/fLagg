@@ -81,7 +81,8 @@ export function createEndlessSource(
     const code = deck.shift()!;
     recent.push(code);
     if (recent.length > avoidRecent) recent.shift();
-    return makeQuestion(pool, code, mode, rng);
+    // typeName nema ponuđenih odgovora — zasebna grana, rng tijek ostalih modova je nepromijenjen
+    return mode === 'typeName' ? { mode, answer: code, options: [] } : makeQuestion(pool, code, mode, rng);
   };
 
   return {
