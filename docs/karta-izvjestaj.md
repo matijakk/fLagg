@@ -8,7 +8,7 @@ Mapiranje po imenu: `scripts/data/map-names.mjs`.
 
 - Tuvalu (`tv`)
 
-## Premale za vidjeti (32) — kružić na centroidu (okvir < 4 px)
+## Premale za vidjeti (29) — kružić na centroidu (okvir < 4 px)
 
 - Andora (`ad`)
 - Antigva i Barbuda (`ag`)
@@ -37,15 +37,8 @@ Mapiranje po imenu: `scripts/data/map-names.mjs`.
 - San Marino (`sm`)
 - Sveti Toma i Princip (`st`)
 - Tonga (`to`)
-- Trinidad i Tobago (`tt`)
 - Vatikan (`va`)
 - Sveti Vincent i Grenadini (`vc`)
-- Vanuatu (`vu`)
-- Samoa (`ws`)
-
-## Države s više zastava (odvojeni dijelovi kopna: 11)
-
-au:2, ec:2, fj:2, fr:3, gr:2, my:2, no:3, pg:2, ru:4, us:5, ye:2
 
 ## Pripojeno po imenu
 

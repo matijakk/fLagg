@@ -36,19 +36,16 @@ UI tekstovi su na hrvatskom (`src/strings.ts`). Node se na ovom računalu nalazi
     (`weekStart`, `weekRange`), `weeklyDiscovery` (samo službeni dnevni, `includeToday`
     za dijeljenje bez spoilera), `dailyOutcome` (pogođena = točna u bilo kojem dijelu).
   - `src/data/world-map.json` generira `scripts/build-map.mjs` (`npm run map`; d3-geo,
-    world-atlas, topojson-* samo devDependencies). Po državi: `parts: [{ d, box }]`
-    (parts[0] = glavni dio; `box: null` = sitni ostaci koji dijele okvir glavnog dijela)
-    i `dot` (kružić). Mapiranje po imenu: `scripts/data/map-names.mjs`; izvještaj:
-    `docs/karta-izvjestaj.md`.
+    world-atlas, topojson-* samo devDependencies). Po državi: `d`, `box` (okvir glavnog
+    kopna za zastavu), `dot` (kružić), `aspect` (omjer zastave). Mapiranje po imenu i
+    ručni okviri: `scripts/data/map-names.mjs`; izvještaj: `docs/karta-izvjestaj.md`.
   - Lazy chunk: `ui/components/lazyMap.ts` (u početnom bundleu, sitan) → `import()`
     `mapPanel.ts` (+ `worldMap.ts`, world-map.json); PNG: `ui/mapImage.ts` (zaseban
     `import()` na klik). Ne importati `worldMap`/`mapPanel` statički iz ekrana.
-  - Zastave na karti (odluka korisnika, po uzoru na klasične "karte zastava"): svaki
-    odvojeni dio kopna ima `<pattern userSpaceOnUse>` = svoj okvir, a **cijela** zastava
-    se na njega rasteže (`preserveAspectRatio="none"`, `partBox`). NE vraćati "cover"
-    rezanje — Rusija je tada bila samo plava, Australija bez Union Jacka. PNG: zastave
-    kao data: URI (jednom po zastavi, `<use>` + scale), boje upisane (svijetla paleta u
-    `mapImage.ts` mora pratiti `tokens.css`).
+  - Zastave u SVG-u: `<pattern userSpaceOnUse>` = okvir države; slika se smješta ručno
+    (`flagPlacement`, "slice") jer preglednici ignoriraju `preserveAspectRatio` na
+    `<image>` koji pokazuje na SVG. PNG: zastave kao data: URI, boje upisane (svijetla
+    paleta u `mapImage.ts` mora pratiti `tokens.css`).
 - `src/router.ts` — hash router (`#/`, `#/setup`, `#/play`, `#/results`, `#/stats`, `#/map`);
   ekran = `(root) => cleanup?`. `session` u `src/app.ts` prenosi config/rezultat.
 - `src/ui/dom.ts` — `h()` helper; komponente u `ui/components`, ekrani u `ui/screens`.

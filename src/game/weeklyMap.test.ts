@@ -100,30 +100,27 @@ describe('dailyOutcome', () => {
 });
 
 describe('world-map.json', () => {
-  const map = worldMap as unknown as {
+  const map = worldMap as {
     width: number;
     height: number;
-    countries: Record<string, { parts: { d: string; box: number[] | null }[]; dot?: number[] }>;
+    countries: Record<string, { d: string; box: number[] | null; dot?: number[] }>;
   };
 
   it('svaka država iz igre ima path ili kružić, i ništa više', () => {
     const codes = (countriesJson as { code: string }[]).map((c) => c.code).sort();
     expect(Object.keys(map.countries).sort()).toEqual(codes);
     for (const [code, c] of Object.entries(map.countries)) {
-      expect([code, c.parts.length > 0 || !!c.dot]).toEqual([code, true]);
-      // glavni dio uvijek ima vlastiti okvir
-      if (c.parts.length) expect([code, Array.isArray(c.parts[0].box)]).toEqual([code, true]);
+      expect([code, !!c.d || !!c.dot]).toEqual([code, true]);
+      if (c.box) expect([code, c.box.every(Number.isFinite)]).toEqual([code, true]);
     }
   });
 
   it('okviri zastava su unutar karte (ništa preko antimeridijana)', () => {
     for (const [code, c] of Object.entries(map.countries)) {
-      for (const p of c.parts) {
-        if (!p.box) continue;
-        const [x, y, w, h] = p.box;
-        expect([code, x >= 0 && y >= 0 && x + w <= map.width + 1 && y + h <= map.height + 1]).toEqual([code, true]);
-        expect([code, w < map.width / 2]).toEqual([code, true]);
-      }
+      if (!c.box) continue;
+      const [x, y, w, h] = c.box;
+      expect([code, x >= 0 && y >= 0 && x + w <= map.width + 1 && y + h <= map.height + 1]).toEqual([code, true]);
+      expect([code, w < map.width / 2]).toEqual([code, true]);
     }
   });
 });
