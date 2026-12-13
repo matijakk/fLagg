@@ -6,8 +6,9 @@ UI tekstovi su na hrvatskom (`src/strings.ts`). Node se na ovom računalu nalazi
 
 ## Faze
 - **Faza 1 (gotova):** dnevni izazov, slobodna igra, statistika, PWA — sve lokalno.
+- **Gotovo poslije:** mod "Upiši državu", osobna tjedna karta svijeta (lokalno).
 - **Kasnije (NE implementirati bez zahtjeva):** lige i dnevne ljestvice (Supabase),
-  tjedna karta svijeta, kviz s činjenicama o državama (grb, glavni grad…).
+  kviz s činjenicama o državama (grb, glavni grad…).
 
 ## Arhitektura
 - `src/game/` — **čisti moduli bez DOM-a**, svi testirani:
@@ -30,7 +31,22 @@ UI tekstovi su na hrvatskom (`src/strings.ts`). Node se na ovom računalu nalazi
   `LocalResultsStore` nad localStorage (ključevi `flagg:v1:*`); `prefs.ts` sinkrone
   postavke (tema, zadnji mod/timer). Instanca je u `src/app.ts`.
 - `DailyResult.correctCodes` = jedinstveni točno pogođeni kodovi (za tjednu kartu).
-- `src/router.ts` — hash router (`#/`, `#/setup`, `#/play`, `#/results`, `#/stats`);
+- Tjedna karta:
+  - `src/game/weeklyMap.ts` (čisto, testirano): tjedan = pon–ned nad Zagreb datumima
+    (`weekStart`, `weekRange`), `weeklyDiscovery` (samo službeni dnevni, `includeToday`
+    za dijeljenje bez spoilera), `dailyOutcome` (pogođena = točna u bilo kojem dijelu).
+  - `src/data/world-map.json` generira `scripts/build-map.mjs` (`npm run map`; d3-geo,
+    world-atlas, topojson-* samo devDependencies). Po državi: `d`, `box` (okvir glavnog
+    kopna za zastavu), `dot` (kružić), `aspect` (omjer zastave). Mapiranje po imenu i
+    ručni okviri: `scripts/data/map-names.mjs`; izvještaj: `docs/karta-izvjestaj.md`.
+  - Lazy chunk: `ui/components/lazyMap.ts` (u početnom bundleu, sitan) → `import()`
+    `mapPanel.ts` (+ `worldMap.ts`, world-map.json); PNG: `ui/mapImage.ts` (zaseban
+    `import()` na klik). Ne importati `worldMap`/`mapPanel` statički iz ekrana.
+  - Zastave u SVG-u: `<pattern userSpaceOnUse>` = okvir države; slika se smješta ručno
+    (`flagPlacement`, "slice") jer preglednici ignoriraju `preserveAspectRatio` na
+    `<image>` koji pokazuje na SVG. PNG: zastave kao data: URI, boje upisane (svijetla
+    paleta u `mapImage.ts` mora pratiti `tokens.css`).
+- `src/router.ts` — hash router (`#/`, `#/setup`, `#/play`, `#/results`, `#/stats`, `#/map`);
   ekran = `(root) => cleanup?`. `session` u `src/app.ts` prenosi config/rezultat.
 - `src/ui/dom.ts` — `h()` helper; komponente u `ui/components`, ekrani u `ui/screens`.
 - Service worker generira inline plugin u `vite.config.ts` (bez ovisnosti).
@@ -53,7 +69,9 @@ UI tekstovi su na hrvatskom (`src/strings.ts`). Node se na ovom računalu nalazi
   serif za naslove i brojeve, bez gradijenata i velikih sjena. Animacije ≤ 200 ms.
   Tokeni u `src/styles/tokens.css`.
 - Zastave: `<img>` u okviru 3:2, `object-fit: contain`, rub kao `drop-shadow`.
-- Budžet: JS+CSS < 300 KB gzip (trenutno ~24 KB početno + ~1 KB lazy matcher).
+- Budžet: JS+CSS < 300 KB gzip (trenutno ~25 KB početno; lazy: matcher ~1 KB,
+  karta ~57 KB, mapImage ~2 KB). Service worker precachea i lazy chunkove.
 
 ## Naredbe
-`npm run dev` · `npm test` · `npm run build` · `npm run data`
+`npm run dev` · `npm test` · `npm run build` · `npm run data` · `npm run map`
+(nakon `npm run data` ponovno pokreni `npm run map` ako su se promijenile države/zastave)

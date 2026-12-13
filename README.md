@@ -9,7 +9,42 @@ TypeScript, bez frameworka i bez backenda — objavljena na GitHub Pages.
 - **Slobodna igra**: beskonačna, 30 / 60 / 100 / 120 s, kazna za netočan odgovor
   −3 / −1 / 0 s, lokalni rekordi po kombinaciji. Tri moda:
   država → zastava, zastava → država i **Upiši državu** (vidi dolje).
+- **Tjedna karta svijeta**: države pogođene u dnevnim izazovima ovog tjedna obojane su
+  svojom zastavom (vidi dolje).
 - Svijetla i tamna tema, rad na mobitelu i desktopu (tipke 1–4), offline (service worker).
+
+## Tjedna karta
+
+Ekran **Karta** (`#/map`) i sekcija na ekranu rezultata dnevnog izazova.
+
+- Otkrivene države = unija točno pogođenih država iz **službenih dnevnih izazova** ovog
+  tjedna (ponedjeljak 00:00 – nedjelja 23:59, Europe/Zagreb). Slobodna igra i ponovljeni
+  dnevni (trening) se ne broje. Logika: [src/game/weeklyMap.ts](src/game/weeklyMap.ts).
+- Neotkrivene države su sive, otkrivene ispunjene svojom zastavom; teritoriji koji nisu u
+  igri (Grenland, Zapadna Sahara…) svjetlije sivi i bez interakcije. Premale države su
+  kružić. Tap/hover na obojanu državu prikaže naziv.
+- Nakon službenog dnevnog izazova današnje nove države se bojaju jedna po jedna
+  (~150 ms po državi, najviše 3 s; bez animacije uz `prefers-reduced-motion`).
+- Prekidač **Danas / Ovaj tjedan**. Dnevna karta: pogođene zastavom, promašene crveno.
+- **Podijeli kartu** stvara PNG 1080×1080 (uvijek svijetla tema) — Web Share API s
+  datotekom na mobitelu, inače preuzimanje. Dnevna karta je uvijek spoiler (upozorenje uz
+  gumb); kod tjedne je "Uključi današnje (spoiler)" po defaultu isključeno.
+  Tekstualno dijeljenje (Wordle-stil) ne sadrži kartu.
+- Karta (~57 KB gzip) i izrada slike učitavaju se lazy, tek na ekranu koji ih treba.
+
+### Podaci karte
+
+```bash
+npm run map        # = node scripts/build-map.mjs [--keep 0.12]
+```
+
+Natural Earth 1:50m (paket `world-atlas`) → projekcija Equal Earth (d3-geo, samo
+devDependency) → `src/data/world-map.json`: jedan SVG path po državi (ključ = alpha-2 kod
+iz `countries.json`), okvir glavnog kopna za zastavu, kružić za premale države i omjer
+zastave. Antarktika je izbačena. Mapiranje po imenu (Kosovo; Sjeverni Cipar → Cipar,
+Somaliland → Somalija, prema UN-u) i ručni okviri zastave (SAD bez Aljaske, Norveška bez
+Svalbarda) su u [scripts/data/map-names.mjs](scripts/data/map-names.mjs). Izvještaj
+(države bez poligona, kružići, sivi teritoriji): [docs/karta-izvjestaj.md](docs/karta-izvjestaj.md).
 
 ## Mod "Upiši državu"
 
@@ -81,3 +116,5 @@ treba jednom uključiti **Settings → Pages → Source: GitHub Actions**.
 - Zastave: [Flagpedia.net](https://flagpedia.net) / flagcdn.com — javna domena.
 - Regije, engleski nazivi: [mledoze/countries](https://github.com/mledoze/countries) — ODbL.
 - Populacija: [World Bank Open Data](https://data.worldbank.org) (SP.POP.TOTL) — CC BY 4.0.
+- Granice država: [Natural Earth](https://www.naturalearthdata.com) 1:50m preko
+  [world-atlas](https://github.com/topojson/world-atlas) — javna domena.

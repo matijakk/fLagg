@@ -549,6 +549,197 @@
   }
 }
 
+/* ---------- karta ---------- */
+.map-block {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.seg {
+  display: inline-grid;
+  grid-auto-flow: column;
+  align-self: flex-start;
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.seg__btn {
+  min-height: 40px;
+  padding: 0 var(--space-4);
+  border: 0;
+  background: transparent;
+  color: var(--ink-2);
+  font: inherit;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.seg__btn + .seg__btn {
+  border-left: 1px solid var(--rule-strong);
+}
+
+.seg__btn[aria-pressed='true'] {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.seg__btn:disabled {
+  color: var(--ink-3);
+  cursor: not-allowed;
+}
+
+.map-head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.map-count {
+  font-family: var(--font-serif);
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+/* uski ekrani: karta je šira od ekrana i skrola se vodoravno */
+.wmap-wrap {
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: thin;
+}
+
+.wmap-inner {
+  position: relative;
+  min-width: 680px;
+}
+
+.wmap {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.wmap__sphere {
+  fill: var(--map-sea);
+}
+
+.wmap__other {
+  fill: var(--map-other);
+  pointer-events: none;
+}
+
+.wmap__c {
+  fill: var(--map-land);
+  stroke: var(--map-border);
+  stroke-width: 0.35;
+  stroke-linejoin: round;
+}
+
+.wmap__dot {
+  stroke-width: 0.5;
+}
+
+.wmap__c.is-flag,
+.wmap__c.is-missed {
+  cursor: pointer;
+  animation: wmap-in 180ms var(--ease);
+}
+
+.wmap__dot.is-flag,
+.wmap__dot.is-missed {
+  stroke: var(--ink);
+  stroke-width: 0.6;
+}
+
+.wmap__c.is-missed {
+  fill: var(--bad);
+  fill-opacity: 0.5;
+}
+
+.wmap__hit {
+  fill: transparent;
+  pointer-events: none;
+}
+
+.wmap__hit.is-on {
+  pointer-events: all;
+  cursor: pointer;
+}
+
+@keyframes wmap-in {
+  from {
+    opacity: 0.15;
+  }
+}
+
+.wmap-tip {
+  position: absolute;
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius);
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-50%, calc(-100% - 10px));
+  transition: opacity var(--dur) var(--ease);
+}
+
+.wmap-tip.is-below {
+  transform: translate(-50%, 14px);
+}
+
+.wmap-tip.is-shown {
+  opacity: 1;
+}
+
+.map-share {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3) var(--space-4);
+}
+
+.map-share [hidden] {
+  display: none;
+}
+
+.map-warn {
+  font-size: 0.875rem;
+  color: var(--ink-2);
+}
+
+.map-spoiler {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 44px;
+  font-size: 0.9375rem;
+  color: var(--ink-2);
+  cursor: pointer;
+}
+
+.map-spoiler__input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--accent);
+}
+
+@media (min-width: 720px) {
+  .wmap-inner {
+    min-width: 0;
+  }
+
+  /* na širim ekranima karta izlazi iz stupca teksta (do 960 px) */
+  .map-block .wmap-wrap {
+    margin-inline: calc((100% - min(100vw - 48px, 960px)) / 2);
+  }
+}
+
 /* rezultati */
 .result-head .display {
   font-size: clamp(2.75rem, 13vw, 4rem);

@@ -39,6 +39,11 @@
   --focus: #1b1a17;
   --flag-edge: rgba(27, 26, 23, 0.38);
   --flag-shadow: rgba(27, 26, 23, 0.14);
+  /* karta (PNG za dijeljenje koristi iste svijetle vrijednosti — ui/mapImage.ts) */
+  --map-sea: #ebe6da;
+  --map-land: #c9c2b3;
+  --map-other: #dcd6c9;
+  --map-border: #f5f2ea;
 }
 
 :root[data-theme='dark'] {
@@ -59,4 +64,8 @@
   --focus: #ece7dc;
   --flag-edge: rgba(236, 231, 220, 0.34);
   --flag-shadow: rgba(0, 0, 0, 0.5);
+  --map-sea: #1d1c19;
+  --map-land: #46423b;
+  --map-other: #2c2a26;
+  --map-border: #161513;
 }

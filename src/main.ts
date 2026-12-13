@@ -7,6 +7,7 @@ import { route, startRouter } from './router';
 import { initTheme } from './theme';
 import { gameScreen } from './ui/screens/game';
 import { homeScreen } from './ui/screens/home';
+import { mapScreen } from './ui/screens/map';
 import { resultsScreen } from './ui/screens/results';
 import { setupScreen } from './ui/screens/setup';
 import { statsScreen } from './ui/screens/stats';
@@ -18,6 +19,7 @@ route('/setup', setupScreen);
 route('/play', gameScreen);
 route('/results', resultsScreen);
 route('/stats', statsScreen);
+route('/map', mapScreen);
 
 startRouter(document.getElementById('app')!);
 

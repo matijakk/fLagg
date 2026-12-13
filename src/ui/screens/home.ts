@@ -97,6 +97,7 @@ export const homeScreen: Screen = (root) => {
       h(
         'nav',
         { class: 'block block--links', 'aria-label': 'Ostalo' },
+        h('a', { class: 'row-link', href: '#/map' }, h('span', null, 'Karta tjedna'), h('span', { 'aria-hidden': 'true' }, '→')),
         h('a', { class: 'row-link', href: '#/stats' }, h('span', null, 'Statistika'), h('span', { 'aria-hidden': 'true' }, '→')),
       ),
     ),

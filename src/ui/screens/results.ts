@@ -8,6 +8,7 @@ import { MODE_LABEL, penaltyLabel } from '../../strings';
 import { h } from '../dom';
 import { flagImg } from '../components/flag';
 import { footer, topBar } from '../components/chrome';
+import { lazyMapPanel } from '../components/lazyMap';
 import { shareButton } from '../components/shareButton';
 
 function statRow(correct: number, wrong: number): HTMLElement {
@@ -100,7 +101,7 @@ function renderFree(last: Extract<LastResult, { kind: 'free' }>): HTMLElement[] 
   ];
 }
 
-function renderDaily(last: Extract<LastResult, { kind: 'daily' }>): HTMLElement[] {
+function renderDaily(last: Extract<LastResult, { kind: 'daily' }>, mapHost: HTMLElement): HTMLElement[] {
   const r = last.result;
   const correct = r.parts.reduce((s, p) => s + p.correct, 0);
   const wrong = r.parts.reduce((s, p) => s + p.wrong, 0);
@@ -134,6 +135,7 @@ function renderDaily(last: Extract<LastResult, { kind: 'daily' }>): HTMLElement[
         h('a', { class: 'btn', href: '#/' }, 'Početna'),
       ),
     ),
+    mapHost,
     ...[missedList(r.parts.flatMap((p) => p.answers))].filter((x): x is HTMLElement => !!x),
   ];
 }
@@ -144,9 +146,17 @@ export const resultsScreen: Screen = (root) => {
     navigate('/');
     return;
   }
+  const mapHost = h(
+    'section',
+    { class: 'block map-block', 'aria-labelledby': 'map-title' },
+    h('h2', { class: 'eyebrow', id: 'map-title' }, 'Karta'),
+  );
   root.append(
     topBar({ back: '/' }),
-    h('main', { class: 'page', id: 'main' }, last.kind === 'free' ? renderFree(last) : renderDaily(last)),
+    h('main', { class: 'page', id: 'main' }, last.kind === 'free' ? renderFree(last) : renderDaily(last, mapHost)),
     footer(),
   );
+  if (last.kind !== 'daily') return;
+  // današnje nove države se bojaju samo nakon službenog (prvog) pokušaja
+  return lazyMapPanel(mapHost, { today: last.result.date, initial: 'week', animate: last.counted });
 };
