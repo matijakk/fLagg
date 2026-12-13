@@ -344,6 +344,18 @@
   font-size: 0.9375rem;
 }
 
+.table__caption {
+  caption-side: top;
+  text-align: left;
+  padding-bottom: var(--space-2);
+  font-size: 0.875rem;
+  color: var(--ink-2);
+}
+
+.table-wrap + .table-wrap {
+  margin-top: var(--space-5);
+}
+
 .table th,
 .table td {
   padding: var(--space-3) var(--space-2);

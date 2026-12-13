@@ -1,3 +1,4 @@
+import type { PenaltySec } from '../game/scoring';
 import type { AnswerRecord, Mode } from '../game/types';
 
 /**
@@ -9,6 +10,8 @@ import type { AnswerRecord, Mode } from '../game/types';
 export interface PartResult {
   mode: Mode;
   durationSec: number;
+  /** kazna za netočan odgovor (s) s kojom je dio odigran */
+  penaltySec: PenaltySec;
   score: number;
   correct: number;
   wrong: number;
@@ -32,9 +35,11 @@ export interface FreeGameResult extends PartResult {
   finishedAt: string;
 }
 
+/** Rekordi se vode posebno za svaku kombinaciju moda, vremena i kazne. */
 export interface RecordEntry {
   mode: Mode;
   durationSec: number;
+  penaltySec: PenaltySec;
   score: number;
 }
 
@@ -57,7 +62,7 @@ export interface ResultsStore {
   saveDaily(result: Omit<DailyResult, 'practice'>): Promise<{ counted: boolean; saved: DailyResult }>;
   listDaily(fromDate?: string, toDate?: string): Promise<DailyResult[]>;
   saveFreeGame(result: FreeGameResult): Promise<{ isRecord: boolean; best: number }>;
-  getBest(mode: Mode, durationSec: number): Promise<number | null>;
+  getBest(mode: Mode, durationSec: number, penaltySec: PenaltySec): Promise<number | null>;
   getStats(today: string): Promise<Stats>;
 }
 

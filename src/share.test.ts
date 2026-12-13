@@ -14,8 +14,8 @@ const result: DailyResult = {
   version: 1,
   date: '2026-12-13',
   parts: [
-    { mode: 'nameToFlag', durationSec: 60, score: 1100, correct: 11, wrong: 1, answers: answers('111101111111') },
-    { mode: 'flagToName', durationSec: 60, score: 300, correct: 3, wrong: 1, answers: answers('1011') },
+    { mode: 'nameToFlag', durationSec: 60, penaltySec: 1, score: 1100, correct: 11, wrong: 1, answers: answers('111101111111') },
+    { mode: 'flagToName', durationSec: 60, penaltySec: 1, score: 300, correct: 3, wrong: 1, answers: answers('1011') },
   ],
   totalScore: 1400,
   correctCodes: [],

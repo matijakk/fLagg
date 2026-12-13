@@ -2,7 +2,10 @@ import type { Tier } from './types';
 
 export const TIER_MULTIPLIER: Readonly<Record<Tier, number>> = { 1: 1.0, 2: 1.2, 3: 1.5 };
 export const BASE_POINTS = 100;
-export const WRONG_PENALTY_MS = 3000;
+/** Kazna (s) za netočan odgovor koju igrač bira u slobodnoj igri. Dnevni izazov: vidi daily.ts. */
+export const PENALTIES = [3, 1, 0] as const;
+export type PenaltySec = (typeof PENALTIES)[number];
+export const DEFAULT_PENALTY_SEC: PenaltySec = 3;
 /** combo bonus kreće od (COMBO_THRESHOLD + 1). uzastopnog točnog */
 export const COMBO_THRESHOLD = 3;
 export const COMBO_STEP = 10;

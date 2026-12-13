@@ -1,4 +1,5 @@
 import { addDays } from '../dates';
+import { DEFAULT_PENALTY_SEC, type PenaltySec } from '../game/scoring';
 import type { AnswerRecord, Mode } from '../game/types';
 import type {
   DailyResult,
@@ -25,7 +26,8 @@ interface HistoryEntry {
   missed: string[];
 }
 
-const bestKey = (mode: Mode, durationSec: number) => `${mode}:${durationSec}`;
+const bestKey = (mode: Mode, durationSec: number, penaltySec: PenaltySec) =>
+  `${mode}:${durationSec}:${penaltySec}`;
 const prevDate = (date: string) => addDays(date, -1);
 
 export class LocalResultsStore implements ResultsStore {
@@ -88,7 +90,7 @@ export class LocalResultsStore implements ResultsStore {
 
   async saveFreeGame(result: FreeGameResult) {
     const best = this.read<Record<string, number>>(K_BEST, {});
-    const key = bestKey(result.mode, result.durationSec);
+    const key = bestKey(result.mode, result.durationSec, result.penaltySec);
     const prev = best[key];
     const isRecord = result.score > 0 && (prev === undefined || result.score > prev);
     if (isRecord) {
@@ -99,8 +101,8 @@ export class LocalResultsStore implements ResultsStore {
     return { isRecord, best: Math.max(prev ?? 0, result.score) };
   }
 
-  async getBest(mode: Mode, durationSec: number): Promise<number | null> {
-    return this.read<Record<string, number>>(K_BEST, {})[bestKey(mode, durationSec)] ?? null;
+  async getBest(mode: Mode, durationSec: number, penaltySec: PenaltySec): Promise<number | null> {
+    return this.read<Record<string, number>>(K_BEST, {})[bestKey(mode, durationSec, penaltySec)] ?? null;
   }
 
   async getStats(today: string): Promise<Stats> {
@@ -109,8 +111,13 @@ export class LocalResultsStore implements ResultsStore {
     const best = this.read<Record<string, number>>(K_BEST, {});
 
     const records: RecordEntry[] = Object.entries(best).map(([key, score]) => {
-      const [mode, dur] = key.split(':');
-      return { mode: mode as Mode, durationSec: Number(dur), score };
+      const [mode, dur, pen] = key.split(':');
+      return {
+        mode: mode as Mode,
+        durationSec: Number(dur),
+        penaltySec: Number(pen ?? DEFAULT_PENALTY_SEC) as PenaltySec,
+        score,
+      };
     });
 
     let streak = 0;

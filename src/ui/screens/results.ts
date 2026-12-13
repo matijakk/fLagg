@@ -4,7 +4,7 @@ import { formatDateHr } from '../../dates';
 import { accuracy } from '../../game/scoring';
 import type { AnswerRecord } from '../../game/types';
 import { navigate, type Screen } from '../../router';
-import { MODE_LABEL } from '../../strings';
+import { MODE_LABEL, penaltyLabel } from '../../strings';
 import { h } from '../dom';
 import { flagImg } from '../components/flag';
 import { footer, topBar } from '../components/chrome';
@@ -67,7 +67,7 @@ function scoreHead(eyebrow: string, score: number, badge: HTMLElement | null): H
 function renderFree(last: Extract<LastResult, { kind: 'free' }>): HTMLElement[] {
   const r = last.result;
   const again = () => {
-    session.config = { kind: 'free', mode: r.mode, durationSec: r.durationSec };
+    session.config = { kind: 'free', mode: r.mode, durationSec: r.durationSec, penaltySec: r.penaltySec };
     navigate('/play');
   };
   return [
@@ -75,7 +75,7 @@ function renderFree(last: Extract<LastResult, { kind: 'free' }>): HTMLElement[] 
       'section',
       { class: 'block' },
       scoreHead(
-        `Slobodna igra · ${MODE_LABEL[r.mode]} · ${r.durationSec} s`,
+        `Slobodna igra · ${MODE_LABEL[r.mode]} · ${r.durationSec} s · kazna ${penaltyLabel(r.penaltySec)}`,
         r.score,
         last.isRecord
           ? h('p', { class: 'badge badge--accent' }, 'Novi rekord')

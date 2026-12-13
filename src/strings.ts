@@ -16,4 +16,11 @@ export const MODE_PROMPT: Record<Mode, string> = {
   flagToName: 'Koja je ovo država?',
 };
 
+/** Kazna za netočan odgovor: "−3 s" / "bez kazne". */
+export const penaltyLabel = (sec: number): string => (sec === 0 ? 'bez kazne' : `−${sec} s`);
+
+/** Za čitače ekrana: "Minus 1 sekunda." / "Minus 3 sekunde." / "" */
+export const penaltySpoken = (sec: number): string =>
+  sec === 0 ? '' : ` Minus ${sec} ${sec === 1 ? 'sekunda' : 'sekunde'}.`;
+
 export const ATTRIBUTION = 'Zastave: Flagpedia.net (javna domena)';

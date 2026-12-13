@@ -27,11 +27,11 @@ describe('generateDaily', () => {
     expect(new Set(firsts).size).toBe(days.length);
   });
 
-  it('dva dijela: mod 1 pa mod 2, po 60 s i 80 različitih pitanja', () => {
+  it('dva dijela: mod 1 pa mod 2, po 60 s, kazna 1 s i 80 različitih pitanja', () => {
     const { parts } = generateDaily('2026-12-13', pool);
-    expect(parts.map((p) => [p.mode, p.durationSec])).toEqual([
-      ['nameToFlag', 60],
-      ['flagToName', 60],
+    expect(parts.map((p) => [p.mode, p.durationSec, p.penaltySec])).toEqual([
+      ['nameToFlag', 60, 1],
+      ['flagToName', 60, 1],
     ]);
     for (const p of parts) {
       expect(p.questions).toHaveLength(DAILY_QUESTIONS_PER_PART);

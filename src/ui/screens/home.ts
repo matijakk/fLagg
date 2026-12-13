@@ -4,7 +4,7 @@ import { DAILY_PARTS, zagrebDate } from '../../game/daily';
 import type { Screen } from '../../router';
 import { navigate } from '../../router';
 import type { DailyResult } from '../../storage/ResultsStore';
-import { MODE_LABEL } from '../../strings';
+import { MODE_LABEL, penaltyLabel } from '../../strings';
 import { h } from '../dom';
 import { footer, topBar } from '../components/chrome';
 import { shareButton } from '../components/shareButton';
@@ -39,7 +39,7 @@ export const homeScreen: Screen = (root) => {
             { class: 'parts__item' },
             h('span', { class: 'parts__num' }, String(i + 1)),
             h('span', { class: 'parts__label' }, MODE_LABEL[p.mode]),
-            h('span', { class: 'parts__meta' }, `${p.durationSec} s`),
+            h('span', { class: 'parts__meta' }, `${p.durationSec} s · netočno ${penaltyLabel(p.penaltySec)}`),
           ),
         ),
       ),

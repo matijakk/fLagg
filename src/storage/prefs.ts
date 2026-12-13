@@ -1,3 +1,4 @@
+import { DEFAULT_PENALTY_SEC, PENALTIES, type PenaltySec } from '../game/scoring';
 import { DURATIONS, MODES, type DurationSec, type Mode } from '../game/types';
 
 /** Sinkrone lokalne postavke (nisu dio ResultsStore — ne idu na server). */
@@ -9,9 +10,15 @@ export interface Prefs {
   theme: ThemePref | null;
   mode: Mode;
   durationSec: DurationSec;
+  penaltySec: PenaltySec;
 }
 
-const DEFAULTS: Prefs = { theme: null, mode: 'nameToFlag', durationSec: 60 };
+const DEFAULTS: Prefs = {
+  theme: null,
+  mode: 'nameToFlag',
+  durationSec: 60,
+  penaltySec: DEFAULT_PENALTY_SEC,
+};
 
 export function loadPrefs(): Prefs {
   try {
@@ -22,6 +29,9 @@ export function loadPrefs(): Prefs {
       durationSec: DURATIONS.includes(p.durationSec as DurationSec)
         ? (p.durationSec as DurationSec)
         : DEFAULTS.durationSec,
+      penaltySec: PENALTIES.includes(p.penaltySec as PenaltySec)
+        ? (p.penaltySec as PenaltySec)
+        : DEFAULTS.penaltySec,
     };
   } catch {
     return { ...DEFAULTS };

@@ -1,4 +1,4 @@
-import { applyAnswer, initialScore, WRONG_PENALTY_MS, type ScoreState } from './scoring';
+import { applyAnswer, initialScore, type ScoreState } from './scoring';
 import type { AnswerRecord, Question, QuestionSource, Tier } from './types';
 
 export type Phase = 'ready' | 'question' | 'feedback' | 'over';
@@ -6,6 +6,8 @@ export type Phase = 'ready' | 'question' | 'feedback' | 'over';
 export interface EngineOptions {
   source: QuestionSource;
   durationMs: number;
+  /** oduzima se od preostalog vremena za svaki netočan odgovor */
+  penaltyMs: number;
   tierOf: (code: string) => Tier;
   /** injektirani sat (ms) — testovi ga zamjenjuju */
   now?: () => number;
@@ -55,7 +57,7 @@ export class GameEngine {
     const { state, points } = applyAnswer(this.score, correct, this.opts.tierOf(q.answer));
     this.score = state;
     this.answers.push({ code: q.answer, pickedCode: picked, correct, points });
-    if (!correct) this.endAt -= WRONG_PENALTY_MS;
+    if (!correct) this.endAt -= this.opts.penaltyMs;
     this.phase = 'feedback';
     return { correct, points, answer: q.answer, picked };
   }

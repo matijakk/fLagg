@@ -10,6 +10,7 @@ function memoryKv(): KeyValue {
 const part = (mode: PartResult['mode'], codes: [string, boolean][]): PartResult => ({
   mode,
   durationSec: 60,
+  penaltySec: 3,
   score: codes.filter(([, ok]) => ok).length * 100,
   correct: codes.filter(([, ok]) => ok).length,
   wrong: codes.filter(([, ok]) => !ok).length,
@@ -48,14 +49,26 @@ describe('LocalResultsStore', () => {
     expect((await store.getDaily('2026-12-13'))?.totalScore).toBe(400);
   });
 
-  it('rekordi po modu i timeru', async () => {
+  it('rekordi po modu, timeru i kazni', async () => {
     const store = new LocalResultsStore(memoryKv());
     const base = { ...part('nameToFlag', [['hr', true]]), finishedAt: '' };
     expect((await store.saveFreeGame({ ...base, score: 500 })).isRecord).toBe(true);
     expect((await store.saveFreeGame({ ...base, score: 300 })).isRecord).toBe(false);
-    expect(await store.getBest('nameToFlag', 60)).toBe(500);
-    expect(await store.getBest('nameToFlag', 30)).toBeNull();
-    expect(await store.getBest('flagToName', 60)).toBeNull();
+    expect(await store.getBest('nameToFlag', 60, 3)).toBe(500);
+    expect(await store.getBest('nameToFlag', 30, 3)).toBeNull();
+    expect(await store.getBest('flagToName', 60, 3)).toBeNull();
+
+    // bez kazne je lakše — zaseban rekord, ne ruši onaj s −3 s
+    expect((await store.saveFreeGame({ ...base, penaltySec: 0, score: 300 })).isRecord).toBe(true);
+    expect(await store.getBest('nameToFlag', 60, 0)).toBe(300);
+    expect(await store.getBest('nameToFlag', 60, 3)).toBe(500);
+    const { records } = await store.getStats('2026-12-13');
+    expect(records).toEqual(
+      expect.arrayContaining([
+        { mode: 'nameToFlag', durationSec: 60, penaltySec: 3, score: 500 },
+        { mode: 'nameToFlag', durationSec: 60, penaltySec: 0, score: 300 },
+      ]),
+    );
   });
 
   it('statistika: niz dana i najčešće promašene', async () => {

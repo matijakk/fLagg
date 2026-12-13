@@ -4,11 +4,11 @@ import { generateDaily } from '../../game/daily';
 import { GameEngine, type AnswerOutcome } from '../../game/engine';
 import { createArraySource, createEndlessSource } from '../../game/questions';
 import { mulberry32, randomSeed } from '../../game/rng';
-import { comboBonus, WRONG_PENALTY_MS } from '../../game/scoring';
+import { comboBonus, type PenaltySec } from '../../game/scoring';
 import type { Mode, QuestionSource } from '../../game/types';
 import { navigate, type Screen } from '../../router';
 import { buildDailyResult, type PartResult } from '../../storage/ResultsStore';
-import { MODE_HINT, MODE_LABEL, MODE_PROMPT } from '../../strings';
+import { MODE_HINT, MODE_LABEL, MODE_PROMPT, penaltyLabel, penaltySpoken } from '../../strings';
 import { h, icon, ICONS } from '../dom';
 import { flagImg, flagsFor, preloadFlags } from '../components/flag';
 
@@ -21,12 +21,14 @@ const PRELOAD_AHEAD = 3;
 interface PartPlan {
   mode: Mode;
   durationSec: number;
+  penaltySec: PenaltySec;
   source: QuestionSource;
 }
 
 const emptyPart = (p: PartPlan): PartResult => ({
   mode: p.mode,
   durationSec: p.durationSec,
+  penaltySec: p.penaltySec,
   score: 0,
   correct: 0,
   wrong: 0,
@@ -46,12 +48,14 @@ export const gameScreen: Screen = (root) => {
           {
             mode: config.mode,
             durationSec: config.durationSec,
+            penaltySec: config.penaltySec,
             source: createEndlessSource(pool, config.mode, mulberry32(randomSeed())),
           },
         ]
       : generateDaily(config.date, pool).parts.map((p) => ({
           mode: p.mode,
           durationSec: p.durationSec,
+          penaltySec: p.penaltySec,
           source: createArraySource(p.questions),
         }));
 
@@ -67,7 +71,7 @@ export const gameScreen: Screen = (root) => {
   const scoreEl = h('span', { class: 'hud__score num' }, '0');
   const comboEl = h('span', { class: 'hud__combo' });
   const timeEl = h('span', { class: 'hud__time num' });
-  const penaltyEl = h('span', { class: 'hud__penalty', 'aria-hidden': 'true' }, '−3 s');
+  const penaltyEl = h('span', { class: 'hud__penalty', 'aria-hidden': 'true' });
   const pointsEl = h('span', { class: 'hud__points num', 'aria-hidden': 'true' });
   const barFill = h('span', { class: 'timebar__fill' });
   const timebar = h('div', { class: 'timebar', 'aria-hidden': 'true' }, barFill);
@@ -137,7 +141,13 @@ export const gameScreen: Screen = (root) => {
   // --- tijek ---
   const showIntro = () => {
     const plan = plans[idx];
-    engine = new GameEngine({ source: plan.source, durationMs: plan.durationSec * 1000, tierOf });
+    engine = new GameEngine({
+      source: plan.source,
+      durationMs: plan.durationSec * 1000,
+      penaltyMs: plan.penaltySec * 1000,
+      tierOf,
+    });
+    penaltyEl.textContent = penaltyLabel(plan.penaltySec);
     renderTime();
     renderScore();
     preloadUpcoming();
@@ -161,7 +171,7 @@ export const gameScreen: Screen = (root) => {
           'ul',
           { class: 'rules' },
           h('li', null, h('span', null, 'Vrijeme'), h('span', { class: 'num' }, `${plan.durationSec} s`)),
-          h('li', null, h('span', null, 'Netočan odgovor'), h('span', { class: 'num' }, '−3 s')),
+          h('li', null, h('span', null, 'Netočan odgovor'), h('span', { class: 'num' }, penaltyLabel(plan.penaltySec))),
           h('li', null, h('span', null, 'Niz od 4+ točnih'), h('span', { class: 'num' }, 'do +50')),
         ),
         prev ? h('p', { class: 'note' }, `Dio ${idx}: ${prev.score} bodova, ${prev.correct} točnih.`) : null,
@@ -250,9 +260,12 @@ export const gameScreen: Screen = (root) => {
     if (out.correct) {
       live.textContent = `Točno, plus ${out.points}.`;
     } else {
-      live.textContent = `Netočno. Točan odgovor: ${nameOf(out.answer)}. Minus ${WRONG_PENALTY_MS / 1000} sekunde.`;
-      flash(penaltyEl);
-      renderTime();
+      const pen = plans[idx].penaltySec;
+      live.textContent = `Netočno. Točan odgovor: ${nameOf(out.answer)}.${penaltySpoken(pen)}`;
+      if (pen > 0) {
+        flash(penaltyEl);
+        renderTime();
+      }
     }
     timer = window.setTimeout(
       () => {
@@ -284,6 +297,7 @@ export const gameScreen: Screen = (root) => {
     results.push({
       mode: plan.mode,
       durationSec: plan.durationSec,
+      penaltySec: plan.penaltySec,
       score: engine.score.score,
       correct: engine.score.correct,
       wrong: engine.score.wrong,

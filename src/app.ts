@@ -1,3 +1,4 @@
+import type { PenaltySec } from './game/scoring';
 import type { Mode } from './game/types';
 import { LocalResultsStore } from './storage/localResultsStore';
 import type { DailyResult, FreeGameResult, ResultsStore } from './storage/ResultsStore';
@@ -6,7 +7,7 @@ import type { DailyResult, FreeGameResult, ResultsStore } from './storage/Result
 export const store: ResultsStore = new LocalResultsStore();
 
 export type GameConfig =
-  | { kind: 'free'; mode: Mode; durationSec: number }
+  | { kind: 'free'; mode: Mode; durationSec: number; penaltySec: PenaltySec }
   | { kind: 'daily'; date: string; practice: boolean };
 
 export type LastResult =

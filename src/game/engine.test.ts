@@ -9,12 +9,13 @@ const q = (answer: string): Question => ({
   options: [answer, 'x1', 'x2', 'x3'],
 });
 
-function setup(n = 10, durationMs = 30_000) {
+function setup(n = 10, durationMs = 30_000, penaltyMs = 3000) {
   let t = 1000;
   const clock = { advance: (ms: number) => (t += ms) };
   const engine = new GameEngine({
     source: createArraySource(Array.from({ length: n }, (_, i) => q(`c${i}`))),
     durationMs,
+    penaltyMs,
     tierOf: () => 1,
     now: () => t,
   });
@@ -31,6 +32,17 @@ describe('GameEngine', () => {
     expect(engine.answer('x1')).toMatchObject({ correct: false, points: 0, answer: 'c1' });
     expect(engine.timeLeftMs()).toBe(27_000);
     expect(engine.score).toEqual({ score: 100, streak: 0, correct: 1, wrong: 1 });
+  });
+
+  it.each([
+    [1000, 29_000],
+    [0, 30_000],
+  ])('kazna %i ms', (penaltyMs, left) => {
+    const { engine } = setup(10, 30_000, penaltyMs);
+    engine.start();
+    engine.answer('x1');
+    expect(engine.timeLeftMs()).toBe(left);
+    expect(engine.score.wrong).toBe(1);
   });
 
   it('ignorira odgovor tijekom feedbacka', () => {

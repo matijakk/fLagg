@@ -1,17 +1,21 @@
 import { makeQuestion, type QuestionPool } from './questions';
 import { hashString, mulberry32, shuffle } from './rng';
+import type { PenaltySec } from './scoring';
 import type { Mode, Question } from './types';
 
 export const DAILY_TIMEZONE = 'Europe/Zagreb';
 export const DAILY_QUESTIONS_PER_PART = 80;
-export const DAILY_PARTS: readonly { mode: Mode; durationSec: number }[] = [
-  { mode: 'nameToFlag', durationSec: 60 },
-  { mode: 'flagToName', durationSec: 60 },
+/** Blaža kazna nego u slobodnoj igri (zadano 3 s). Ne utječe na odabir pitanja. */
+export const DAILY_PENALTY_SEC: PenaltySec = 1;
+export const DAILY_PARTS: readonly { mode: Mode; durationSec: number; penaltySec: PenaltySec }[] = [
+  { mode: 'nameToFlag', durationSec: 60, penaltySec: DAILY_PENALTY_SEC },
+  { mode: 'flagToName', durationSec: 60, penaltySec: DAILY_PENALTY_SEC },
 ];
 
 export interface DailyPart {
   mode: Mode;
   durationSec: number;
+  penaltySec: PenaltySec;
   questions: Question[];
 }
 
@@ -47,6 +51,7 @@ export function generateDaily(date: string, pool: QuestionPool): DailyChallenge 
     return {
       mode: p.mode,
       durationSec: p.durationSec,
+      penaltySec: p.penaltySec,
       questions: order.map((code) => makeQuestion(pool, code, p.mode, rng)),
     };
   });

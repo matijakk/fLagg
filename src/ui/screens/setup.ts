@@ -1,4 +1,5 @@
 import { session, store } from '../../app';
+import { PENALTIES, type PenaltySec } from '../../game/scoring';
 import { DURATIONS, MODES, type DurationSec, type Mode } from '../../game/types';
 import { navigate, type Screen } from '../../router';
 import { loadPrefs, savePrefs } from '../../storage/prefs';
@@ -7,17 +8,17 @@ import { h } from '../dom';
 import { choiceGroup, footer, topBar } from '../components/chrome';
 
 export const setupScreen: Screen = (root) => {
-  let { mode, durationSec } = loadPrefs();
+  let { mode, durationSec, penaltySec } = loadPrefs();
   const bestEl = h('span', { class: 'num' }, '—');
 
   const refreshBest = async () => {
-    const best = await store.getBest(mode, durationSec);
+    const best = await store.getBest(mode, durationSec, penaltySec);
     bestEl.textContent = best == null ? '—' : String(best);
   };
 
   const start = () => {
-    savePrefs({ mode, durationSec });
-    session.config = { kind: 'free', mode, durationSec };
+    savePrefs({ mode, durationSec, penaltySec });
+    session.config = { kind: 'free', mode, durationSec, penaltySec };
     navigate('/play');
   };
 
@@ -49,6 +50,16 @@ export const setupScreen: Screen = (root) => {
           options: DURATIONS.map((d) => ({ value: d, label: `${d} s` })),
           onChange: (v) => {
             durationSec = v;
+            void refreshBest();
+          },
+        }),
+        choiceGroup<PenaltySec>({
+          legend: 'Kazna za netočan odgovor',
+          name: 'penalty',
+          value: penaltySec,
+          options: PENALTIES.map((p) => ({ value: p, label: p === 0 ? '0 s' : `−${p} s` })),
+          onChange: (v) => {
+            penaltySec = v;
             void refreshBest();
           },
         }),

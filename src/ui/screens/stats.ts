@@ -2,11 +2,11 @@ import { store } from '../../app';
 import { nameOf } from '../../data';
 import { addDays, formatDateHr } from '../../dates';
 import { zagrebDate } from '../../game/daily';
-import { accuracy } from '../../game/scoring';
+import { accuracy, DEFAULT_PENALTY_SEC, PENALTIES, type PenaltySec } from '../../game/scoring';
 import { DURATIONS, MODES } from '../../game/types';
 import type { Screen } from '../../router';
 import type { DailyResult, Stats } from '../../storage/ResultsStore';
-import { MODE_LABEL } from '../../strings';
+import { MODE_LABEL, penaltyLabel } from '../../strings';
 import { h } from '../dom';
 import { flagImg } from '../components/flag';
 import { footer, topBar } from '../components/chrome';
@@ -26,19 +26,21 @@ function summary(s: Stats): HTMLElement {
   );
 }
 
+/** Jedna tablica (mod × vrijeme) po kazni; kazne bez rekorda se ne prikazuju (osim zadane). */
 function recordsTable(s: Stats): HTMLElement {
-  const best = (mode: string, d: number) =>
-    s.records.find((r) => r.mode === mode && r.durationSec === d)?.score;
-  return h(
-    'section',
-    { class: 'block', 'aria-labelledby': 'rec-title' },
-    h('h2', { class: 'eyebrow', id: 'rec-title' }, 'Rekordi — slobodna igra'),
+  const best = (mode: string, d: number, p: number) =>
+    s.records.find((r) => r.mode === mode && r.durationSec === d && r.penaltySec === p)?.score;
+  const shown = PENALTIES.filter(
+    (p) => s.records.some((r) => r.penaltySec === p) || (p === DEFAULT_PENALTY_SEC && !s.records.length),
+  );
+  const table = (p: PenaltySec) =>
     h(
       'div',
       { class: 'table-wrap' },
       h(
         'table',
         { class: 'table' },
+        h('caption', { class: 'table__caption' }, `Kazna za netočan odgovor: ${penaltyLabel(p)}`),
         h(
           'thead',
           null,
@@ -52,12 +54,17 @@ function recordsTable(s: Stats): HTMLElement {
               'tr',
               null,
               h('th', { scope: 'row' }, MODE_LABEL[m]),
-              DURATIONS.map((d) => h('td', { class: 'num' }, String(best(m, d) ?? '—'))),
+              DURATIONS.map((d) => h('td', { class: 'num' }, String(best(m, d, p) ?? '—'))),
             ),
           ),
         ),
       ),
-    ),
+    );
+  return h(
+    'section',
+    { class: 'block', 'aria-labelledby': 'rec-title' },
+    h('h2', { class: 'eyebrow', id: 'rec-title' }, 'Rekordi — slobodna igra'),
+    shown.map(table),
   );
 }
 
