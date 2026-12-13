@@ -5,14 +5,19 @@
 import worldMapJson from '../../data/world-map.json';
 import { flagUrl, nameOf } from '../../data';
 
-export interface MapCountry {
+export type Box = [number, number, number, number];
+
+/** Odvojeni dio kopna; box = okvir na koji se rasteže cijela zastava (null = okvir glavnog dijela). */
+export interface MapPart {
   d: string;
-  /** okvir glavnog kopna [x, y, w, h] — tu se smješta zastava */
-  box: [number, number, number, number] | null;
+  box: Box | null;
+}
+
+export interface MapCountry {
+  /** parts[0] je glavni (najveći) dio */
+  parts: MapPart[];
   /** premala ili bez poligona → kružić */
   dot?: [number, number];
-  /** omjer zastave širina/visina */
-  aspect: number;
 }
 
 export interface WorldMapData {
@@ -41,27 +46,16 @@ function svg<K extends keyof SVGElementTagNameMap>(tag: K, attrs: Record<string,
   return el;
 }
 
-/** Okvir u koji se smješta zastava za path, odnosno za kružić. */
-export function flagBox(c: MapCountry, forDot: boolean): [number, number, number, number] {
-  if (forDot && c.dot) return [c.dot[0] - DOT_R, c.dot[1] - DOT_R, DOT_R * 2, DOT_R * 2];
-  return c.box ?? (c.dot ? [c.dot[0] - DOT_R, c.dot[1] - DOT_R, DOT_R * 2, DOT_R * 2] : [0, 0, 1, 1]);
-}
-
 /**
- * Smještaj zastave u pattern: pločica = okvir države, slika pokriva pločicu bez
- * rastezanja (višak se reže, centrirano). Računa se ručno jer preglednici ignoriraju
- * preserveAspectRatio="slice" na <image> koji pokazuje na SVG.
+ * Okvir na koji se rasteže zastava: vlastiti okvir dijela kopna; sitni ostaci (box null)
+ * dijele okvir glavnog dijela; kružić ima svoj. Cijela zastava je uvijek vidljiva
+ * (rastegne se na okvir, ništa se ne reže) — tako se svaka država odmah prepoznaje.
  */
-export function flagPlacement(
-  c: MapCountry,
-  forDot: boolean,
-): { tile: [number, number, number, number]; image: [number, number, number, number] } {
-  const tile = flagBox(c, forDot);
-  const [, , w, hgt] = tile;
-  const a = c.aspect || 1.5;
-  const image: [number, number, number, number] =
-    w / hgt > a ? [0, (hgt - w / a) / 2, w, w / a] : [(w - hgt * a) / 2, 0, hgt * a, hgt];
-  return { tile, image: image.map((n) => Math.round(n * 100) / 100) as [number, number, number, number] };
+export function partBox(c: MapCountry, part: number | 'dot'): Box {
+  const dotBox = (d: [number, number]): Box => [d[0] - DOT_R, d[1] - DOT_R, DOT_R * 2, DOT_R * 2];
+  if (part === 'dot' && c.dot) return dotBox(c.dot);
+  const own = part === 'dot' ? null : c.parts[part]?.box;
+  return own ?? c.parts[0]?.box ?? (c.dot ? dotBox(c.dot) : [0, 0, 1, 1]);
 }
 
 export interface WorldMapView {
@@ -92,35 +86,25 @@ export function createWorldMap(): WorldMapView {
   const nodes = new Map<string, SVGElement[]>();
   for (const [code, c] of Object.entries(worldMap.countries)) {
     const list: SVGElement[] = [];
-    if (c.d) list.push(svg('path', { d: c.d, class: 'wmap__c', 'data-code': code }));
+    c.parts.forEach((p, i) => list.push(svg('path', { d: p.d, class: 'wmap__c', 'data-code': code, 'data-part': i })));
+    shapes.append(...list);
     if (c.dot) {
-      list.push(svg('circle', { cx: c.dot[0], cy: c.dot[1], r: DOT_R, class: 'wmap__c wmap__dot', 'data-code': code }));
+      const dot = svg('circle', { cx: c.dot[0], cy: c.dot[1], r: DOT_R, class: 'wmap__c wmap__dot', 'data-code': code, 'data-part': 'dot' });
       // veća nevidljiva meta za dodir
-      list.push(svg('circle', { cx: c.dot[0], cy: c.dot[1], r: HIT_R, class: 'wmap__hit', 'data-code': code }));
+      const hit = svg('circle', { cx: c.dot[0], cy: c.dot[1], r: HIT_R, class: 'wmap__hit', 'data-code': code });
+      dots.append(dot, hit);
+      list.push(dot, hit);
     }
-    for (const n of list) (n.classList.contains('wmap__c') && !n.classList.contains('wmap__dot') ? shapes : dots).append(n);
     nodes.set(code, list);
   }
 
   const patterns = new Set<string>();
-  const patternId = (code: string, dot: boolean) => `${id}-${code}${dot ? '-d' : ''}`;
-  const ensurePattern = (code: string, dot: boolean) => {
-    const pid = patternId(code, dot);
+  const ensurePattern = (code: string, part: number | 'dot') => {
+    const [x, y, w, hgt] = partBox(worldMap.countries[code], part);
+    const pid = `${id}-${code}-${part}`;
     if (patterns.has(pid)) return pid;
-    const { tile, image } = flagPlacement(worldMap.countries[code], dot);
-    const [x, y, w, hgt] = tile;
     const p = svg('pattern', { id: pid, patternUnits: 'userSpaceOnUse', x, y, width: w, height: hgt });
-    // zastava pokriva okvir bez rastezanja (višak se reže)
-    p.append(
-      svg('image', {
-        href: flagUrl(code),
-        x: image[0],
-        y: image[1],
-        width: image[2],
-        height: image[3],
-        preserveAspectRatio: 'none',
-      }),
-    );
+    p.append(svg('image', { href: flagUrl(code), width: w, height: hgt, preserveAspectRatio: 'none' }));
     defs.append(p);
     patterns.add(pid);
     return pid;
@@ -139,8 +123,9 @@ export function createWorldMap(): WorldMapView {
       }
       n.classList.toggle('is-flag', fill === 'flag');
       n.classList.toggle('is-missed', fill === 'missed');
-      const isDot = n.classList.contains('wmap__dot');
-      if (fill === 'flag') n.setAttribute('style', `fill:url(#${ensurePattern(code, isDot)})`);
+      const raw = n.getAttribute('data-part');
+      const part = raw === 'dot' ? 'dot' : Number(raw);
+      if (fill === 'flag') n.setAttribute('style', `fill:url(#${ensurePattern(code, part)})`);
       else n.removeAttribute('style');
     }
   };

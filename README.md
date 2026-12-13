@@ -39,12 +39,18 @@ npm run map        # = node scripts/build-map.mjs [--keep 0.12]
 ```
 
 Natural Earth 1:50m (paket `world-atlas`) → projekcija Equal Earth (d3-geo, samo
-devDependency) → `src/data/world-map.json`: jedan SVG path po državi (ključ = alpha-2 kod
-iz `countries.json`), okvir glavnog kopna za zastavu, kružić za premale države i omjer
-zastave. Antarktika je izbačena. Mapiranje po imenu (Kosovo; Sjeverni Cipar → Cipar,
-Somaliland → Somalija, prema UN-u) i ručni okviri zastave (SAD bez Aljaske, Norveška bez
-Svalbarda) su u [scripts/data/map-names.mjs](scripts/data/map-names.mjs). Izvještaj
-(države bez poligona, kružići, sivi teritoriji): [docs/karta-izvjestaj.md](docs/karta-izvjestaj.md).
+devDependency) → `src/data/world-map.json` (ključ = alpha-2 kod iz `countries.json`).
+Antarktika je izbačena; premale države su kružić.
+
+**Kako se država ispunjava zastavom:** svaki odvojeni dio kopna (Aljaska, Havaji,
+Kalinjingrad, Sardinija…) ima svoj okvir i na njega se rasteže **cijela** zastava —
+ništa se ne reže, pa se svaka država odmah prepozna (po cijenu izobličenja kod vrlo
+dugih država poput Čilea). Dijelovi bliži od 1,5 px dijele jednu zastavu (Danska, Japan);
+sitni otočići dobivaju komad zastave glavnog dijela.
+
+Mapiranje po imenu (Kosovo; Sjeverni Cipar → Cipar, Somaliland → Somalija, prema UN-u):
+[scripts/data/map-names.mjs](scripts/data/map-names.mjs). Izvještaj (države bez poligona,
+kružići, države s više dijelova, sivi teritoriji): [docs/karta-izvjestaj.md](docs/karta-izvjestaj.md).
 
 ## Mod "Upiši državu"
 

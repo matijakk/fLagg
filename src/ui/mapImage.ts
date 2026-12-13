@@ -6,7 +6,7 @@
  * varijable ne vrijede). Slika je uvijek u svijetloj temi.
  */
 import { flagUrl } from '../data';
-import { DOT_R, flagPlacement, worldMap, type Fill } from './components/worldMap';
+import { DOT_R, partBox, worldMap, type Fill } from './components/worldMap';
 
 const SIZE = 1080;
 const PAD = 40;
@@ -61,27 +61,30 @@ export async function buildMapSvg(fills: ReadonlyMap<string, Fill>): Promise<str
   const shapes: string[] = [];
   const dots: string[] = [];
 
-  const fillFor = (code: string, dot: boolean): string => {
+  // svaka zastava je ugrađena jednom (1×1, bez omjera), a pattern je skalira na okvir dijela
+  for (const [code, uri] of uris) {
+    defs.push(`<image id="i-${code}" href="${uri}" width="1" height="1" preserveAspectRatio="none"/>`);
+  }
+
+  const fillFor = (code: string, part: number | 'dot'): string => {
     const f = fills.get(code);
     if (f === 'missed') return `fill="${C.bad}" fill-opacity="0.5"`;
     if (f !== 'flag') return `fill="${C.land}"`;
-    const id = `f-${code}${dot ? '-d' : ''}`;
-    const { tile, image } = flagPlacement(worldMap.countries[code], dot);
-    const [x, y, w, h] = tile;
-    const [ix, iy, iw, ih] = image;
+    const id = `f-${code}-${part}`;
+    const [x, y, w, h] = partBox(worldMap.countries[code], part);
     defs.push(
       `<pattern id="${id}" patternUnits="userSpaceOnUse" x="${x}" y="${y}" width="${w}" height="${h}">` +
-        `<image href="${uris.get(code)}" x="${ix}" y="${iy}" width="${iw}" height="${ih}" preserveAspectRatio="none"/></pattern>`,
+        `<use href="#i-${code}" transform="scale(${w} ${h})"/></pattern>`,
     );
     return `fill="url(#${id})"`;
   };
 
   for (const [code, c] of Object.entries(worldMap.countries)) {
-    if (c.d) shapes.push(`<path d="${c.d}" ${fillFor(code, false)}/>`);
+    c.parts.forEach((p, i) => shapes.push(`<path d="${p.d}" ${fillFor(code, i)}/>`));
     if (c.dot) {
       const on = fills.has(code);
       dots.push(
-        `<circle cx="${c.dot[0]}" cy="${c.dot[1]}" r="${DOT_R}" ${fillFor(code, true)} stroke="${on ? C.ink : C.border}" stroke-width="${on ? 0.6 : 0.4}"/>`,
+        `<circle cx="${c.dot[0]}" cy="${c.dot[1]}" r="${DOT_R}" ${fillFor(code, 'dot')} stroke="${on ? C.ink : C.border}" stroke-width="${on ? 0.6 : 0.4}"/>`,
       );
     }
   }

@@ -15,16 +15,5 @@ export const MAP_NAME_TO_CODE = {
   Somaliland: 'so',
 };
 
-/**
- * Ručni okvir zastave [zapadna dužina, južna širina, istočna dužina, sjeverna širina]
- * gdje automatsko grupiranje (najveći dio + bliski dijelovi) ulanči predaleko:
- * SAD — Aljaska se preko "panhandlea" spaja s kontinentalnim dijelom;
- * Norveška — Svalbard.
- */
-export const FLAG_BOX_LONLAT = {
-  us: [-125, 24.5, -66.9, 49.4],
-  no: [4.5, 57.9, 31.2, 71.2],
-};
-
 /** ISO numerički kodovi koji se izbacuju s karte (Antarktika). */
 export const MAP_EXCLUDE_IDS = ['010'];

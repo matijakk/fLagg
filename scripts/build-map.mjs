@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Jednokratna skripta: gradi src/data/world-map.json (SVG path po državi) i
+// Jednokratna skripta: gradi src/data/world-map.json (SVG path-ovi po državi) i
 // docs/karta-izvjestaj.md. Rezultat se commita; runtime ne treba d3.
 //
 //   node scripts/build-map.mjs [--keep 0.12]
@@ -14,7 +14,7 @@ import { fileURLToPath } from 'node:url';
 import { geoEqualEarth, geoPath } from 'd3-geo';
 import { feature } from 'topojson-client';
 import { presimplify, quantile, simplify } from 'topojson-simplify';
-import { FLAG_BOX_LONLAT, MAP_EXCLUDE_IDS, MAP_NAME_TO_CODE } from './data/map-names.mjs';
+import { MAP_EXCLUDE_IDS, MAP_NAME_TO_CODE } from './data/map-names.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const require = createRequire(import.meta.url);
@@ -27,6 +27,10 @@ const MLEDOZE_URL = 'https://raw.githubusercontent.com/mledoze/countries/master/
 const WIDTH = 1000;
 /** država manja od ovoga (px, dulja stranica okvira) prikazuje se kao kružić */
 const DOT_BELOW_PX = 4;
+/** komadi kopna bliži od ovoga (px) dijele jednu zastavu */
+const MERGE_GAP = 1.5;
+/** komad manji od ovoga (px) nema svoju zastavu */
+const MIN_PART_PX = 3;
 /** udio točaka koji ostaje nakon pojednostavljenja */
 const args = process.argv.slice(2);
 const keepIdx = args.indexOf('--keep');
@@ -68,74 +72,81 @@ function compactPath(d) {
     .join('');
 }
 
-/**
- * Okvir "glavnog kopna" za zastavu: kreće od najvećeg poligona i dodaje poligone čiji je
- * okvir blizu (lanac otoka ostaje zajedno; Aljaska, Gvajana, Čukotka otpadaju).
- */
-function mainBox(projectedPath) {
-  // prstenovi su već projicirani i odrezani na antimeridijanu (Rusija, Fidži se dijele)
-  const parts = projectedPath
-    .split('M')
-    .filter(Boolean)
-    .map((ring) => {
-      const pts = ring.replace('Z', '').split('L').map((p) => p.split(',').map(Number));
-      const xs = pts.map((p) => p[0]);
-      const ys = pts.map((p) => p[1]);
-      let area = 0;
-      for (let i = 0; i < pts.length; i++) {
-        const [ax, ay] = pts[i];
-        const [bx, by] = pts[(i + 1) % pts.length];
-        area += ax * by - bx * ay;
-      }
-      return {
-        x0: Math.min(...xs),
-        y0: Math.min(...ys),
-        x1: Math.max(...xs),
-        y1: Math.max(...ys),
-        area: Math.abs(area) / 2,
-      };
-    })
-    .filter((b) => Number.isFinite(b.x0))
-    .sort((a, b) => b.area - a.area);
-  if (!parts.length) return null;
-  const box = { ...parts[0] };
-  const used = new Set([0]);
-  let grew = true;
-  while (grew) {
-    grew = false;
-    const side = Math.max(box.x1 - box.x0, box.y1 - box.y0);
-    const reach = Math.min(30, Math.max(6, 0.15 * side));
-    parts.forEach((b, i) => {
-      if (used.has(i)) return;
-      const dx = Math.max(0, box.x0 - b.x1, b.x0 - box.x1);
-      const dy = Math.max(0, box.y0 - b.y1, b.y0 - box.y1);
-      if (Math.hypot(dx, dy) <= reach) {
-        box.x0 = Math.min(box.x0, b.x0);
-        box.y0 = Math.min(box.y0, b.y0);
-        box.x1 = Math.max(box.x1, b.x1);
-        box.y1 = Math.max(box.y1, b.y1);
-        used.add(i);
-        grew = true;
-      }
-    });
-  }
-  return [round(box.x0), round(box.y0), round(box.x1 - box.x0), round(box.y1 - box.y0)];
+/** Okvir i površina jednog prstena iz projiciranog path-a ("x,yLx,y…"). */
+function ringStats(ring) {
+  const pts = ring.replace(/[MZ]/g, '').split('L').map((p) => p.split(',').map(Number));
+  let area = 0;
+  let x0 = Infinity;
+  let y0 = Infinity;
+  let x1 = -Infinity;
+  let y1 = -Infinity;
+  pts.forEach(([x, y], i) => {
+    const [bx, by] = pts[(i + 1) % pts.length];
+    area += x * by - bx * y;
+    x0 = Math.min(x0, x);
+    y0 = Math.min(y0, y);
+    x1 = Math.max(x1, x);
+    y1 = Math.max(y1, y);
+  });
+  return { x0, y0, x1, y1, area: Math.abs(area) / 2 };
 }
 
-/** Okvir projiciranog pravokutnika u dužini/širini (meridijani su zakrivljeni → uzorkuj rub). */
-function lonLatBox([w, s, e, n], projection) {
-  const pts = [];
-  for (let i = 0; i <= 20; i++) {
-    const lon = w + ((e - w) * i) / 20;
-    const lat = s + ((n - s) * i) / 20;
-    pts.push([lon, s], [lon, n], [w, lat], [e, lat]);
+const unionBox = (a, b) => ({
+  x0: Math.min(a.x0, b.x0),
+  y0: Math.min(a.y0, b.y0),
+  x1: Math.max(a.x1, b.x1),
+  y1: Math.max(a.y1, b.y1),
+});
+const gap = (a, b) =>
+  Math.hypot(Math.max(0, a.x0 - b.x1, b.x0 - a.x1), Math.max(0, a.y0 - b.y1, b.y0 - a.y1));
+/** Okvir svih prstenova (za kružić kad pojednostavljeni path nestane). */
+const ringStatsAll = (d) => d.split('M').filter(Boolean).map(ringStats).reduce(unionBox);
+const boxArr = (b) => [round(b.x0), round(b.y0), round(b.x1 - b.x0), round(b.y1 - b.y0)];
+
+/**
+ * Dijelovi države za zastave: svaki odvojeni komad kopna dobiva vlastitu cijelu zastavu
+ * (kao na klasičnim "kartama zastava"). Poligon s rupama ostaje zajedno (Lesoto u JAR-u,
+ * Vatikan i San Marino u Italiji). Vrlo bliski komadi (≤ MERGE_GAP px — Danska, Japan,
+ * Indonezijski otoci uz obalu) spajaju se u jedan dio; premali ostaci (< MIN_PART_PX)
+ * nemaju svoj okvir nego dobivaju komad zastave glavnog dijela (box: null).
+ */
+function flagParts(polys, path) {
+  const pieces = [];
+  for (const poly of polys) {
+    const d = compactPath(path({ type: 'Polygon', coordinates: poly }));
+    if (!d) continue;
+    const rings = d.split('M').filter(Boolean).map((r) => `M${r}`);
+    const stats = rings.map(ringStats);
+    const all = stats.reduce(unionBox);
+    if (all.x1 - all.x0 > WIDTH / 2) {
+      // poligon presječen antimeridijanom (Čukotka, Fidži): svaki komad zasebno
+      rings.forEach((r, i) => pieces.push({ d: r, box: stats[i], area: stats[i].area }));
+    } else {
+      pieces.push({ d, box: all, area: Math.max(...stats.map((x) => x.area)) });
+    }
   }
-  const xy = pts.map((p) => projection(p));
-  const xs = xy.map((p) => p[0]);
-  const ys = xy.map((p) => p[1]);
-  const x0 = Math.min(...xs);
-  const y0 = Math.min(...ys);
-  return [round(x0), round(y0), round(Math.max(...xs) - x0), round(Math.max(...ys) - y0)];
+  // spoji vrlo bliske komade
+  let merged = true;
+  while (merged) {
+    merged = false;
+    outer: for (let i = 0; i < pieces.length; i++) {
+      for (let j = i + 1; j < pieces.length; j++) {
+        if (gap(pieces[i].box, pieces[j].box) <= MERGE_GAP) {
+          const a = pieces[i];
+          const b = pieces.splice(j, 1)[0];
+          pieces[i] = { d: a.d + b.d, box: unionBox(a.box, b.box), area: a.area + b.area };
+          merged = true;
+          break outer;
+        }
+      }
+    }
+  }
+  pieces.sort((a, b) => b.area - a.area);
+  const big = pieces.filter((p, i) => i === 0 || Math.max(p.box.x1 - p.box.x0, p.box.y1 - p.box.y0) >= MIN_PART_PX);
+  const small = pieces.filter((p) => !big.includes(p));
+  const parts = big.map((p) => ({ d: p.d, box: boxArr(p.box) }));
+  if (small.length) parts.push({ d: small.map((p) => p.d).join(''), box: null });
+  return parts;
 }
 
 async function main() {
@@ -186,39 +197,27 @@ async function main() {
   const out = {};
   const noPolygon = [];
   const dots = [];
+  const multiPart = [];
   for (const c of countries) {
     const g = groups.get(c.code);
     if (!g) {
       const ll = latlng.get(c.code);
       if (!ll) fail(`Nema poligona ni koordinata za ${c.code}`);
       const [x, y] = projection([ll[1], ll[0]]);
-      out[c.code] = { d: '', box: null, dot: [round(x), round(y)] };
+      out[c.code] = { parts: [], dot: [round(x), round(y)] };
       noPolygon.push(c);
       continue;
     }
-    const d = compactPath(path(multi(g.simple)));
-    const manual = FLAG_BOX_LONLAT[c.code];
-    const box = manual ? lonLatBox(manual, projection) : mainBox(path(multi(g.detailed)) ?? '');
-    const entry = { d, box };
-    const tiny = !box || !d || Math.max(box[2], box[3]) < DOT_BELOW_PX;
-    if (tiny) {
-      // središte glavnog dijela (okvira) — kružić je ondje gdje je država
-      entry.dot = [round(box[0] + box[2] / 2), round(box[1] + box[3] / 2)];
+    const parts = flagParts(g.simple, path);
+    const main = parts[0]?.box ?? boxArr(ringStatsAll(path(multi(g.detailed)) ?? ''));
+    const entry = { parts };
+    if (!parts.length || Math.max(main[2], main[3]) < DOT_BELOW_PX) {
+      // premala: kružić u središtu glavnog dijela
+      entry.dot = [round(main[0] + main[2] / 2), round(main[1] + main[3] / 2)];
       dots.push(c);
     }
+    if (parts.filter((p) => p.box).length > 1) multiPart.push(`${c.code}:${parts.filter((p) => p.box).length}`);
     out[c.code] = entry;
-  }
-
-  // omjer svake zastave (širina/visina) — karta sama računa "slice" smještaj, jer
-  // preglednici ne poštuju preserveAspectRatio na <image> koji pokazuje na SVG
-  for (const c of countries) {
-    const svgText = await readFile(join(ROOT, 'public/flags', `${c.code}.svg`), 'utf8');
-    const head = svgText.slice(0, svgText.indexOf('>'));
-    const vb = head.match(/viewBox="([^"]+)"/)?.[1].trim().split(/[\s,]+/).map(Number);
-    const w = vb ? vb[2] : Number(head.match(/width="([\d.]+)/)?.[1]);
-    const hgt = vb ? vb[3] : Number(head.match(/height="([\d.]+)/)?.[1]);
-    if (!(w > 0 && hgt > 0)) fail(`Ne mogu pročitati omjer zastave ${c.code}`);
-    out[c.code].aspect = Math.round((w / hgt) * 1000) / 1000;
   }
 
   const map = {
@@ -247,6 +246,10 @@ async function main() {
     `## Premale za vidjeti (${dots.length}) — kružić na centroidu (okvir < ${DOT_BELOW_PX} px)`,
     '',
     ...(dots.length ? dots.map((c) => `- ${label(c)}`) : ['- nema']),
+    '',
+    `## Države s više zastava (odvojeni dijelovi kopna: ${multiPart.length})`,
+    '',
+    multiPart.join(', '),
     '',
     `## Pripojeno po imenu`,
     '',
