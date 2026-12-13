@@ -1,0 +1,2466 @@
+[
+  {
+    "code": "ad",
+    "nameHr": "Andora",
+    "nameEn": "Andorra",
+    "aliases": [
+      "Kneževina Andora"
+    ],
+    "region": "europe",
+    "subregion": "Southern Europe",
+    "population": 82904,
+    "twins": [
+      "md",
+      "ro",
+      "td"
+    ]
+  },
+  {
+    "code": "ae",
+    "nameHr": "Ujedinjeni Arapski Emirati",
+    "nameEn": "United Arab Emirates",
+    "aliases": [
+      "UAE",
+      "Emirati"
+    ],
+    "region": "asia",
+    "subregion": "Western Asia",
+    "population": 11513149,
+    "twins": []
+  },
+  {
+    "code": "af",
+    "nameHr": "Afganistan",
+    "nameEn": "Afghanistan",
+    "aliases": [
+      "Islamska Republika Afganistan"
+    ],
+    "region": "asia",
+    "subregion": "Southern Asia",
+    "population": 43844111,
+    "twins": []
+  },
+  {
+    "code": "ag",
+    "nameHr": "Antigva i Barbuda",
+    "nameEn": "Antigua and Barbuda",
+    "aliases": [],
+    "region": "americas",
+    "subregion": "Caribbean",
+    "population": 94209,
+    "twins": []
+  },
+  {
+    "code": "al",
+    "nameHr": "Albanija",
+    "nameEn": "Albania",
+    "aliases": [
+      "Republika Albanija"
+    ],
+    "region": "europe",
+    "subregion": "Southeast Europe",
+    "population": 2349580,
+    "twins": []
+  },
+  {
+    "code": "am",
+    "nameHr": "Armenija",
+    "nameEn": "Armenia",
+    "aliases": [
+      "Republika Armenija"
+    ],
+    "region": "asia",
+    "subregion": "Western Asia",
+    "population": 3086700,
+    "twins": []
+  },
+  {
+    "code": "ao",
+    "nameHr": "Angola",
+    "nameEn": "Angola",
+    "aliases": [
+      "Republika Angola"
+    ],
+    "region": "africa",
+    "subregion": "Middle Africa",
+    "population": 39040039,
+    "twins": []
+  },
+  {
+    "code": "ar",
+    "nameHr": "Argentina",
+    "nameEn": "Argentina",
+    "aliases": [
+      "Argentinski Republika"
+    ],
+    "region": "americas",
+    "subregion": "South America",
+    "population": 45851378,
+    "twins": []
+  },
+  {
+    "code": "at",
+    "nameHr": "Austrija",
+    "nameEn": "Austria",
+    "aliases": [
+      "Republika Austrija"
+    ],
+    "region": "europe",
+    "subregion": "Central Europe",
+    "population": 9208163,
+    "twins": [
+      "lv"
+    ]
+  },
+  {
+    "code": "au",
+    "nameHr": "Australija",
+    "nameEn": "Australia",
+    "aliases": [
+      "Commonwealth of Australia"
+    ],
+    "region": "oceania",
+    "subregion": "Australia and New Zealand",
+    "population": 27614411,
+    "twins": [
+      "nz"
+    ]
+  },
+  {
+    "code": "az",
+    "nameHr": "Azerbajdžan",
+    "nameEn": "Azerbaijan",
+    "aliases": [
+      "Republika Azerbajdžan"
+    ],
+    "region": "asia",
+    "subregion": "Western Asia",
+    "population": 10246996,
+    "twins": []
+  },
+  {
+    "code": "ba",
+    "nameHr": "Bosna i Hercegovina",
+    "nameEn": "Bosnia and Herzegovina",
+    "aliases": [
+      "BiH",
+      "Bosna"
+    ],
+    "region": "europe",
+    "subregion": "Southeast Europe",
+    "population": 3140095,
+    "twins": []
+  },
+  {
+    "code": "bb",
+    "nameHr": "Barbados",
+    "nameEn": "Barbados",
+    "aliases": [],
+    "region": "americas",
+    "subregion": "Caribbean",
+    "population": 282623,
+    "twins": []
+  },
+  {
+    "code": "bd",
+    "nameHr": "Bangladeš",
+    "nameEn": "Bangladesh",
+    "aliases": [
+      "Narodna Republika Bangladeš"
+    ],
+    "region": "asia",
+    "subregion": "Southern Asia",
+    "population": 175686899,
+    "twins": []
+  },
+  {
+    "code": "be",
+    "nameHr": "Belgija",
+    "nameEn": "Belgium",
+    "aliases": [
+      "Kraljevina Belgija"
+    ],
+    "region": "europe",
+    "subregion": "Western Europe",
+    "population": 11941781,
+    "twins": []
+  },
+  {
+    "code": "bf",
+    "nameHr": "Burkina Faso",
+    "nameEn": "Burkina Faso",
+    "aliases": [],
+    "region": "africa",
+    "subregion": "Western Africa",
+    "population": 24074580,
+    "twins": []
+  },
+  {
+    "code": "bg",
+    "nameHr": "Bugarska",
+    "nameEn": "Bulgaria",
+    "aliases": [
+      "Republika Bugarska"
+    ],
+    "region": "europe",
+    "subregion": "Southeast Europe",
+    "population": 6433302,
+    "twins": []
+  },
+  {
+    "code": "bh",
+    "nameHr": "Bahrein",
+    "nameEn": "Bahrain",
+    "aliases": [
+      "Kraljevina Bahrein"
+    ],
+    "region": "asia",
+    "subregion": "Western Asia",
+    "population": 1600366,
+    "twins": [
+      "qa"
+    ]
+  },
+  {
+    "code": "bi",
+    "nameHr": "Burundi",
+    "nameEn": "Burundi",
+    "aliases": [],
+    "region": "africa",
+    "subregion": "Eastern Africa",
+    "population": 14390003,
+    "twins": []
+  },
+  {
+    "code": "bj",
+    "nameHr": "Benin",
+    "nameEn": "Benin",
+    "aliases": [
+      "Republika Benin"
+    ],
+    "region": "africa",
+    "subregion": "Western Africa",
+    "population": 14814460,
+    "twins": []
+  },
+  {
+    "code": "bn",
+    "nameHr": "Brunej",
+    "nameEn": "Brunei",
+    "aliases": [
+      "Nacija od Bruneja, Kuću Mira"
+    ],
+    "region": "asia",
+    "subregion": "South-Eastern Asia",
+    "population": 466330,
+    "twins": []
+  },
+  {
+    "code": "bo",
+    "nameHr": "Bolivija",
+    "nameEn": "Bolivia",
+    "aliases": [
+      "Plurinational State of Bolivia"
+    ],
+    "region": "americas",
+    "subregion": "South America",
+    "population": 12581843,
+    "twins": [
+      "gh"
+    ]
+  },
+  {
+    "code": "br",
+    "nameHr": "Brazil",
+    "nameEn": "Brazil",
+    "aliases": [
+      "Savezne Republike Brazil"
+    ],
+    "region": "americas",
+    "subregion": "South America",
+    "population": 212812405,
+    "twins": []
+  },
+  {
+    "code": "bs",
+    "nameHr": "Bahami",
+    "nameEn": "Bahamas",
+    "aliases": [
+      "Bahamski Otoci",
+      "Zajednica Bahama"
+    ],
+    "region": "americas",
+    "subregion": "Caribbean",
+    "population": 403033,
+    "twins": []
+  },
+  {
+    "code": "bt",
+    "nameHr": "Butan",
+    "nameEn": "Bhutan",
+    "aliases": [
+      "Kraljevina Butan"
+    ],
+    "region": "asia",
+    "subregion": "Southern Asia",
+    "population": 796682,
+    "twins": []
+  },
+  {
+    "code": "bw",
+    "nameHr": "Bocvana",
+    "nameEn": "Botswana",
+    "aliases": [
+      "Republika Bocvana"
+    ],
+    "region": "africa",
+    "subregion": "Southern Africa",
+    "population": 2562122,
+    "twins": []
+  },
+  {
+    "code": "by",
+    "nameHr": "Bjelorusija",
+    "nameEn": "Belarus",
+    "aliases": [
+      "Republika Bjelorusija"
+    ],
+    "region": "europe",
+    "subregion": "Eastern Europe",
+    "population": 9085991,
+    "twins": []
+  },
+  {
+    "code": "bz",
+    "nameHr": "Belize",
+    "nameEn": "Belize",
+    "aliases": [],
+    "region": "americas",
+    "subregion": "Central America",
+    "population": 422924,
+    "twins": []
+  },
+  {
+    "code": "ca",
+    "nameHr": "Kanada",
+    "nameEn": "Canada",
+    "aliases": [],
+    "region": "americas",
+    "subregion": "North America",
+    "population": 41651653,
+    "twins": []
+  },
+  {
+    "code": "cd",
+    "nameHr": "Demokratska Republika Kongo",
+    "nameEn": "DR Congo",
+    "aliases": [
+      "DR Kongo",
+      "Kongo-Kinshasa",
+      "Kongo, Demokratska Republika"
+    ],
+    "region": "africa",
+    "subregion": "Middle Africa",
+    "population": 112832473,
+    "twins": []
+  },
+  {
+    "code": "cf",
+    "nameHr": "Srednjoafrička Republika",
+    "nameEn": "Central African Republic",
+    "aliases": [
+      "Centralna Afrička Republika"
+    ],
+    "region": "africa",
+    "subregion": "Middle Africa",
+    "population": 5513282,
+    "twins": []
+  },
+  {
+    "code": "cg",
+    "nameHr": "Kongo",
+    "nameEn": "Congo",
+    "aliases": [
+      "Republika Kongo",
+      "Kongo-Brazzaville"
+    ],
+    "region": "africa",
+    "subregion": "Middle Africa",
+    "population": 6484437,
+    "twins": []
+  },
+  {
+    "code": "ch",
+    "nameHr": "Švicarska",
+    "nameEn": "Switzerland",
+    "aliases": [
+      "švicarska Konfederacija"
+    ],
+    "region": "europe",
+    "subregion": "Western Europe",
+    "population": 9092436,
+    "twins": []
+  },
+  {
+    "code": "ci",
+    "nameHr": "Obala Bjelokosti",
+    "nameEn": "Ivory Coast",
+    "aliases": [
+      "Côte d'Ivoire",
+      "Republika Côte d'Ivoire"
+    ],
+    "region": "africa",
+    "subregion": "Western Africa",
+    "population": 32711547,
+    "twins": [
+      "ie"
+    ]
+  },
+  {
+    "code": "cl",
+    "nameHr": "Čile",
+    "nameEn": "Chile",
+    "aliases": [
+      "Republika Čile"
+    ],
+    "region": "americas",
+    "subregion": "South America",
+    "population": 19859921,
+    "twins": []
+  },
+  {
+    "code": "cm",
+    "nameHr": "Kamerun",
+    "nameEn": "Cameroon",
+    "aliases": [
+      "Republika Kamerun"
+    ],
+    "region": "africa",
+    "subregion": "Middle Africa",
+    "population": 29879337,
+    "twins": []
+  },
+  {
+    "code": "cn",
+    "nameHr": "Kina",
+    "nameEn": "China",
+    "aliases": [
+      "Narodna Republika Kina"
+    ],
+    "region": "asia",
+    "subregion": "Eastern Asia",
+    "population": 1406585000,
+    "twins": []
+  },
+  {
+    "code": "co",
+    "nameHr": "Kolumbija",
+    "nameEn": "Colombia",
+    "aliases": [
+      "Republika Kolumbija"
+    ],
+    "region": "americas",
+    "subregion": "South America",
+    "population": 53425635,
+    "twins": [
+      "ec"
+    ]
+  },
+  {
+    "code": "cr",
+    "nameHr": "Kostarika",
+    "nameEn": "Costa Rica",
+    "aliases": [
+      "Republika Kostarika"
+    ],
+    "region": "americas",
+    "subregion": "Central America",
+    "population": 5152950,
+    "twins": []
+  },
+  {
+    "code": "cu",
+    "nameHr": "Kuba",
+    "nameEn": "Cuba",
+    "aliases": [
+      "Republika Kuba"
+    ],
+    "region": "americas",
+    "subregion": "Caribbean",
+    "population": 10937203,
+    "twins": []
+  },
+  {
+    "code": "cv",
+    "nameHr": "Zelenortska Republika",
+    "nameEn": "Cape Verde",
+    "aliases": [
+      "Zelenortski Otoci",
+      "Cabo Verde",
+      "Republika Cabo Verde"
+    ],
+    "region": "africa",
+    "subregion": "Western Africa",
+    "population": 527326,
+    "twins": []
+  },
+  {
+    "code": "cy",
+    "nameHr": "Cipar",
+    "nameEn": "Cyprus",
+    "aliases": [
+      "Republika Cipar"
+    ],
+    "region": "europe",
+    "subregion": "Southern Europe",
+    "population": 1370754,
+    "twins": []
+  },
+  {
+    "code": "cz",
+    "nameHr": "Češka",
+    "nameEn": "Czechia",
+    "aliases": [
+      "Češka Republika"
+    ],
+    "region": "europe",
+    "subregion": "Central Europe",
+    "population": 10886878,
+    "twins": []
+  },
+  {
+    "code": "de",
+    "nameHr": "Njemačka",
+    "nameEn": "Germany",
+    "aliases": [
+      "Njemačka Federativna Republika"
+    ],
+    "region": "europe",
+    "subregion": "Western Europe",
+    "population": 83491249,
+    "twins": []
+  },
+  {
+    "code": "dj",
+    "nameHr": "Džibuti",
+    "nameEn": "Djibouti",
+    "aliases": [
+      "Republika Džibuti"
+    ],
+    "region": "africa",
+    "subregion": "Eastern Africa",
+    "population": 1184076,
+    "twins": []
+  },
+  {
+    "code": "dk",
+    "nameHr": "Danska",
+    "nameEn": "Denmark",
+    "aliases": [
+      "Kraljevina Danska"
+    ],
+    "region": "europe",
+    "subregion": "Northern Europe",
+    "population": 6009169,
+    "twins": []
+  },
+  {
+    "code": "dm",
+    "nameHr": "Dominika",
+    "nameEn": "Dominica",
+    "aliases": [
+      "Zajednica Dominika"
+    ],
+    "region": "americas",
+    "subregion": "Caribbean",
+    "population": 65871,
+    "twins": []
+  },
+  {
+    "code": "do",
+    "nameHr": "Dominikanska Republika",
+    "nameEn": "Dominican Republic",
+    "aliases": [],
+    "region": "americas",
+    "subregion": "Caribbean",
+    "population": 11520487,
+    "twins": []
+  },
+  {
+    "code": "dz",
+    "nameHr": "Alžir",
+    "nameEn": "Algeria",
+    "aliases": [
+      "Narodna Demokratska Republika Alžir"
+    ],
+    "region": "africa",
+    "subregion": "Northern Africa",
+    "population": 47435312,
+    "twins": []
+  },
+  {
+    "code": "ec",
+    "nameHr": "Ekvador",
+    "nameEn": "Ecuador",
+    "aliases": [
+      "Republika Ekvador"
+    ],
+    "region": "americas",
+    "subregion": "South America",
+    "population": 18289896,
+    "twins": [
+      "co"
+    ]
+  },
+  {
+    "code": "ee",
+    "nameHr": "Estonija",
+    "nameEn": "Estonia",
+    "aliases": [
+      "Republika Estonija"
+    ],
+    "region": "europe",
+    "subregion": "Northern Europe",
+    "population": 1366475,
+    "twins": []
+  },
+  {
+    "code": "eg",
+    "nameHr": "Egipat",
+    "nameEn": "Egypt",
+    "aliases": [
+      "Arapska Republika Egipat"
+    ],
+    "region": "africa",
+    "subregion": "Northern Africa",
+    "population": 118365995,
+    "twins": [
+      "iq",
+      "sy",
+      "ye"
+    ]
+  },
+  {
+    "code": "er",
+    "nameHr": "Eritreja",
+    "nameEn": "Eritrea",
+    "aliases": [
+      "Država Eritreji"
+    ],
+    "region": "africa",
+    "subregion": "Eastern Africa",
+    "population": 3607003,
+    "twins": []
+  },
+  {
+    "code": "es",
+    "nameHr": "Španjolska",
+    "nameEn": "Spain",
+    "aliases": [
+      "Kraljevina Španjolska"
+    ],
+    "region": "europe",
+    "subregion": "Southern Europe",
+    "population": 49355143,
+    "twins": []
+  },
+  {
+    "code": "et",
+    "nameHr": "Etiopija",
+    "nameEn": "Ethiopia",
+    "aliases": [
+      "Savezna Demokratska Republika Etiopija"
+    ],
+    "region": "africa",
+    "subregion": "Eastern Africa",
+    "population": 135472051,
+    "twins": []
+  },
+  {
+    "code": "fi",
+    "nameHr": "Finska",
+    "nameEn": "Finland",
+    "aliases": [
+      "Republika Finska"
+    ],
+    "region": "europe",
+    "subregion": "Northern Europe",
+    "population": 5646436,
+    "twins": []
+  },
+  {
+    "code": "fj",
+    "nameHr": "Fidži",
+    "nameEn": "Fiji",
+    "aliases": [
+      "Republika Fidži",
+      "Fiđi"
+    ],
+    "region": "oceania",
+    "subregion": "Melanesia",
+    "population": 933154,
+    "twins": []
+  },
+  {
+    "code": "fm",
+    "nameHr": "Mikronezija",
+    "nameEn": "Micronesia",
+    "aliases": [
+      "Savezne Države Mikronezije"
+    ],
+    "region": "oceania",
+    "subregion": "Micronesia",
+    "population": 113683,
+    "twins": []
+  },
+  {
+    "code": "fr",
+    "nameHr": "Francuska",
+    "nameEn": "France",
+    "aliases": [
+      "Francuska Republika"
+    ],
+    "region": "europe",
+    "subregion": "Western Europe",
+    "population": 68720337,
+    "twins": []
+  },
+  {
+    "code": "ga",
+    "nameHr": "Gabon",
+    "nameEn": "Gabon",
+    "aliases": [
+      "Gabon Republika"
+    ],
+    "region": "africa",
+    "subregion": "Middle Africa",
+    "population": 2593130,
+    "twins": []
+  },
+  {
+    "code": "gb",
+    "nameHr": "Ujedinjeno Kraljevstvo",
+    "nameEn": "United Kingdom",
+    "aliases": [
+      "Velika Britanija",
+      "Britanija",
+      "UK",
+      "Ujedinjeno Kraljevstvo Velike Britanije i Sjeverne Irske"
+    ],
+    "region": "europe",
+    "subregion": "Northern Europe",
+    "population": 69487000,
+    "twins": []
+  },
+  {
+    "code": "gd",
+    "nameHr": "Grenada",
+    "nameEn": "Grenada",
+    "aliases": [],
+    "region": "americas",
+    "subregion": "Caribbean",
+    "population": 117303,
+    "twins": []
+  },
+  {
+    "code": "ge",
+    "nameHr": "Gruzija",
+    "nameEn": "Georgia",
+    "aliases": [],
+    "region": "asia",
+    "subregion": "Western Asia",
+    "population": 3935766,
+    "twins": []
+  },
+  {
+    "code": "gh",
+    "nameHr": "Gana",
+    "nameEn": "Ghana",
+    "aliases": [
+      "Republika Gana"
+    ],
+    "region": "africa",
+    "subregion": "Western Africa",
+    "population": 35064272,
+    "twins": [
+      "bo"
+    ]
+  },
+  {
+    "code": "gm",
+    "nameHr": "Gambija",
+    "nameEn": "Gambia",
+    "aliases": [
+      "Republika Gambija"
+    ],
+    "region": "africa",
+    "subregion": "Western Africa",
+    "population": 2822093,
+    "twins": []
+  },
+  {
+    "code": "gn",
+    "nameHr": "Gvineja",
+    "nameEn": "Guinea",
+    "aliases": [
+      "Republika Gvineja"
+    ],
+    "region": "africa",
+    "subregion": "Western Africa",
+    "population": 15099727,
+    "twins": [
+      "ml",
+      "sn"
+    ]
+  },
+  {
+    "code": "gq",
+    "nameHr": "Ekvatorska Gvineja",
+    "nameEn": "Equatorial Guinea",
+    "aliases": [
+      "Republika Ekvatorska Gvineja",
+      "Ekvatorijalna Gvineja"
+    ],
+    "region": "africa",
+    "subregion": "Middle Africa",
+    "population": 1938431,
+    "twins": []
+  },
+  {
+    "code": "gr",
+    "nameHr": "Grčka",
+    "nameEn": "Greece",
+    "aliases": [
+      "Helenska Republika"
+    ],
+    "region": "europe",
+    "subregion": "Southern Europe",
+    "population": 10413962,
+    "twins": []
+  },
+  {
+    "code": "gt",
+    "nameHr": "Gvatemala",
+    "nameEn": "Guatemala",
+    "aliases": [
+      "Republika Gvatemala"
+    ],
+    "region": "americas",
+    "subregion": "Central America",
+    "population": 18687881,
+    "twins": []
+  },
+  {
+    "code": "gw",
+    "nameHr": "Gvineja Bisau",
+    "nameEn": "Guinea-Bissau",
+    "aliases": [
+      "Republika Gvineja Bisau"
+    ],
+    "region": "africa",
+    "subregion": "Western Africa",
+    "population": 2249515,
+    "twins": []
+  },
+  {
+    "code": "gy",
+    "nameHr": "Gvajana",
+    "nameEn": "Guyana",
+    "aliases": [
+      "Zadruga Republika Gvajana"
+    ],
+    "region": "americas",
+    "subregion": "South America",
+    "population": 835986,
+    "twins": []
+  },
+  {
+    "code": "hn",
+    "nameHr": "Honduras",
+    "nameEn": "Honduras",
+    "aliases": [
+      "Republika Honduras"
+    ],
+    "region": "americas",
+    "subregion": "Central America",
+    "population": 11005850,
+    "twins": [
+      "ni",
+      "sv"
+    ]
+  },
+  {
+    "code": "hr",
+    "nameHr": "Hrvatska",
+    "nameEn": "Croatia",
+    "aliases": [
+      "Republika Hrvatska"
+    ],
+    "region": "europe",
+    "subregion": "Southeast Europe",
+    "population": 3876200,
+    "twins": []
+  },
+  {
+    "code": "ht",
+    "nameHr": "Haiti",
+    "nameEn": "Haiti",
+    "aliases": [
+      "Republika Haiti"
+    ],
+    "region": "americas",
+    "subregion": "Caribbean",
+    "population": 11906095,
+    "twins": [
+      "li"
+    ]
+  },
+  {
+    "code": "hu",
+    "nameHr": "Mađarska",
+    "nameEn": "Hungary",
+    "aliases": [
+      "Madžarska"
+    ],
+    "region": "europe",
+    "subregion": "Central Europe",
+    "population": 9514251,
+    "twins": []
+  },
+  {
+    "code": "id",
+    "nameHr": "Indonezija",
+    "nameEn": "Indonesia",
+    "aliases": [
+      "Republika Indonezija"
+    ],
+    "region": "asia",
+    "subregion": "South-Eastern Asia",
+    "population": 285721236,
+    "twins": [
+      "mc"
+    ]
+  },
+  {
+    "code": "ie",
+    "nameHr": "Irska",
+    "nameEn": "Ireland",
+    "aliases": [
+      "Republika Irska"
+    ],
+    "region": "europe",
+    "subregion": "Northern Europe",
+    "population": 5484367,
+    "twins": [
+      "ci"
+    ]
+  },
+  {
+    "code": "il",
+    "nameHr": "Izrael",
+    "nameEn": "Israel",
+    "aliases": [
+      "Država Izrael"
+    ],
+    "region": "asia",
+    "subregion": "Western Asia",
+    "population": 10122800,
+    "twins": []
+  },
+  {
+    "code": "in",
+    "nameHr": "Indija",
+    "nameEn": "India",
+    "aliases": [
+      "Republika Indija"
+    ],
+    "region": "asia",
+    "subregion": "Southern Asia",
+    "population": 1463865525,
+    "twins": [
+      "ne"
+    ]
+  },
+  {
+    "code": "iq",
+    "nameHr": "Irak",
+    "nameEn": "Iraq",
+    "aliases": [
+      "Republika Irak"
+    ],
+    "region": "asia",
+    "subregion": "Western Asia",
+    "population": 47020774,
+    "twins": [
+      "eg",
+      "sy",
+      "ye"
+    ]
+  },
+  {
+    "code": "ir",
+    "nameHr": "Iran",
+    "nameEn": "Iran",
+    "aliases": [
+      "Islamska Republika Iran"
+    ],
+    "region": "asia",
+    "subregion": "Southern Asia",
+    "population": 92417681,
+    "twins": []
+  },
+  {
+    "code": "is",
+    "nameHr": "Island",
+    "nameEn": "Iceland",
+    "aliases": [],
+    "region": "europe",
+    "subregion": "Northern Europe",
+    "population": 392404,
+    "twins": []
+  },
+  {
+    "code": "it",
+    "nameHr": "Italija",
+    "nameEn": "Italy",
+    "aliases": [
+      "talijanska Republika"
+    ],
+    "region": "europe",
+    "subregion": "Southern Europe",
+    "population": 58915656,
+    "twins": [
+      "mx"
+    ]
+  },
+  {
+    "code": "jm",
+    "nameHr": "Jamajka",
+    "nameEn": "Jamaica",
+    "aliases": [],
+    "region": "americas",
+    "subregion": "Caribbean",
+    "population": 2837077,
+    "twins": []
+  },
+  {
+    "code": "jo",
+    "nameHr": "Jordan",
+    "nameEn": "Jordan",
+    "aliases": [
+      "Hašemitske Kraljevine Jordan"
+    ],
+    "region": "asia",
+    "subregion": "Western Asia",
+    "population": 11520684,
+    "twins": [
+      "ps"
+    ]
+  },
+  {
+    "code": "jp",
+    "nameHr": "Japan",
+    "nameEn": "Japan",
+    "aliases": [],
+    "region": "asia",
+    "subregion": "Eastern Asia",
+    "population": 123366734,
+    "twins": []
+  },
+  {
+    "code": "ke",
+    "nameHr": "Kenija",
+    "nameEn": "Kenya",
+    "aliases": [
+      "Republika Kenija"
+    ],
+    "region": "africa",
+    "subregion": "Eastern Africa",
+    "population": 57532493,
+    "twins": []
+  },
+  {
+    "code": "kg",
+    "nameHr": "Kirgistan",
+    "nameEn": "Kyrgyzstan",
+    "aliases": [
+      "Kirgizija",
+      "Kirgistanu"
+    ],
+    "region": "asia",
+    "subregion": "Central Asia",
+    "population": 7343064,
+    "twins": []
+  },
+  {
+    "code": "kh",
+    "nameHr": "Kambodža",
+    "nameEn": "Cambodia",
+    "aliases": [
+      "Kraljevina Kambodža"
+    ],
+    "region": "asia",
+    "subregion": "South-Eastern Asia",
+    "population": 17847982,
+    "twins": []
+  },
+  {
+    "code": "ki",
+    "nameHr": "Kiribati",
+    "nameEn": "Kiribati",
+    "aliases": [
+      "Samostalne i suverene Republike Kiribati"
+    ],
+    "region": "oceania",
+    "subregion": "Micronesia",
+    "population": 136488,
+    "twins": []
+  },
+  {
+    "code": "km",
+    "nameHr": "Komori",
+    "nameEn": "Comoros",
+    "aliases": [
+      "Komorski Otoci",
+      "Savez Komori"
+    ],
+    "region": "africa",
+    "subregion": "Eastern Africa",
+    "population": 882847,
+    "twins": []
+  },
+  {
+    "code": "kn",
+    "nameHr": "Sveti Kristofor i Nevis",
+    "nameEn": "Saint Kitts and Nevis",
+    "aliases": [
+      "Federacija Sv.Kristofora i Nevisa",
+      "Sveti Kristof i Nevis"
+    ],
+    "region": "americas",
+    "subregion": "Caribbean",
+    "population": 46922,
+    "twins": []
+  },
+  {
+    "code": "kp",
+    "nameHr": "Sjeverna Koreja",
+    "nameEn": "North Korea",
+    "aliases": [
+      "DNR Koreja",
+      "Demokratska Narodna Republika Koreja"
+    ],
+    "region": "asia",
+    "subregion": "Eastern Asia",
+    "population": 26571036,
+    "twins": []
+  },
+  {
+    "code": "kr",
+    "nameHr": "Južna Koreja",
+    "nameEn": "South Korea",
+    "aliases": [
+      "Republika Koreja"
+    ],
+    "region": "asia",
+    "subregion": "Eastern Asia",
+    "population": 51684564,
+    "twins": []
+  },
+  {
+    "code": "kw",
+    "nameHr": "Kuvajt",
+    "nameEn": "Kuwait",
+    "aliases": [
+      "Država Kuvajt"
+    ],
+    "region": "asia",
+    "subregion": "Western Asia",
+    "population": 4865298,
+    "twins": []
+  },
+  {
+    "code": "kz",
+    "nameHr": "Kazahstan",
+    "nameEn": "Kazakhstan",
+    "aliases": [
+      "Republika Kazahstan"
+    ],
+    "region": "asia",
+    "subregion": "Central Asia",
+    "population": 20843754,
+    "twins": []
+  },
+  {
+    "code": "la",
+    "nameHr": "Laos",
+    "nameEn": "Laos",
+    "aliases": [
+      "Narodna Demokratska Republika"
+    ],
+    "region": "asia",
+    "subregion": "South-Eastern Asia",
+    "population": 7873046,
+    "twins": []
+  },
+  {
+    "code": "lb",
+    "nameHr": "Libanon",
+    "nameEn": "Lebanon",
+    "aliases": [
+      "Libanonska Republika"
+    ],
+    "region": "asia",
+    "subregion": "Western Asia",
+    "population": 5849421,
+    "twins": []
+  },
+  {
+    "code": "lc",
+    "nameHr": "Sveta Lucija",
+    "nameEn": "Saint Lucia",
+    "aliases": [],
+    "region": "americas",
+    "subregion": "Caribbean",
+    "population": 180149,
+    "twins": []
+  },
+  {
+    "code": "li",
+    "nameHr": "Lihtenštajn",
+    "nameEn": "Liechtenstein",
+    "aliases": [
+      "Kneževina Lihtenštajn"
+    ],
+    "region": "europe",
+    "subregion": "Western Europe",
+    "population": 41024,
+    "twins": [
+      "ht"
+    ]
+  },
+  {
+    "code": "lk",
+    "nameHr": "Šri Lanka",
+    "nameEn": "Sri Lanka",
+    "aliases": [
+      "Demokratska Socijalističke Republike Šri Lanke"
+    ],
+    "region": "asia",
+    "subregion": "Southern Asia",
+    "population": 21756000,
+    "twins": []
+  },
+  {
+    "code": "lr",
+    "nameHr": "Liberija",
+    "nameEn": "Liberia",
+    "aliases": [
+      "Republika Liberija"
+    ],
+    "region": "africa",
+    "subregion": "Western Africa",
+    "population": 5731206,
+    "twins": []
+  },
+  {
+    "code": "ls",
+    "nameHr": "Lesoto",
+    "nameEn": "Lesotho",
+    "aliases": [
+      "Kraljevina Lesoto"
+    ],
+    "region": "africa",
+    "subregion": "Southern Africa",
+    "population": 2363325,
+    "twins": []
+  },
+  {
+    "code": "lt",
+    "nameHr": "Litva",
+    "nameEn": "Lithuania",
+    "aliases": [
+      "Republika Litva"
+    ],
+    "region": "europe",
+    "subregion": "Northern Europe",
+    "population": 2888774,
+    "twins": []
+  },
+  {
+    "code": "lu",
+    "nameHr": "Luksemburg",
+    "nameEn": "Luxembourg",
+    "aliases": [
+      "Veliko Vojvodstvo Luksemburg"
+    ],
+    "region": "europe",
+    "subregion": "Western Europe",
+    "population": 686970,
+    "twins": [
+      "nl"
+    ]
+  },
+  {
+    "code": "lv",
+    "nameHr": "Latvija",
+    "nameEn": "Latvia",
+    "aliases": [
+      "Republika Latvija"
+    ],
+    "region": "europe",
+    "subregion": "Northern Europe",
+    "population": 1847785,
+    "twins": [
+      "at"
+    ]
+  },
+  {
+    "code": "ly",
+    "nameHr": "Libija",
+    "nameEn": "Libya",
+    "aliases": [
+      "Država Libiji"
+    ],
+    "region": "africa",
+    "subregion": "Northern Africa",
+    "population": 7458555,
+    "twins": []
+  },
+  {
+    "code": "ma",
+    "nameHr": "Maroko",
+    "nameEn": "Morocco",
+    "aliases": [
+      "Kraljevina Maroko"
+    ],
+    "region": "africa",
+    "subregion": "Northern Africa",
+    "population": 38430770,
+    "twins": []
+  },
+  {
+    "code": "mc",
+    "nameHr": "Monako",
+    "nameEn": "Monaco",
+    "aliases": [
+      "Kneževina Monako"
+    ],
+    "region": "europe",
+    "subregion": "Western Europe",
+    "population": 38341,
+    "twins": [
+      "id"
+    ]
+  },
+  {
+    "code": "md",
+    "nameHr": "Moldavija",
+    "nameEn": "Moldova",
+    "aliases": [
+      "Moldova",
+      "Republika Moldova"
+    ],
+    "region": "europe",
+    "subregion": "Eastern Europe",
+    "population": 2360527,
+    "twins": [
+      "ad",
+      "ro",
+      "td"
+    ]
+  },
+  {
+    "code": "me",
+    "nameHr": "Crna Gora",
+    "nameEn": "Montenegro",
+    "aliases": [],
+    "region": "europe",
+    "subregion": "Southeast Europe",
+    "population": 623129,
+    "twins": []
+  },
+  {
+    "code": "mg",
+    "nameHr": "Madagaskar",
+    "nameEn": "Madagascar",
+    "aliases": [
+      "Republika Madagaskar"
+    ],
+    "region": "africa",
+    "subregion": "Eastern Africa",
+    "population": 32740678,
+    "twins": []
+  },
+  {
+    "code": "mh",
+    "nameHr": "Maršalovi Otoci",
+    "nameEn": "Marshall Islands",
+    "aliases": [
+      "Republika Maršalovi Otoci"
+    ],
+    "region": "oceania",
+    "subregion": "Micronesia",
+    "population": 36282,
+    "twins": []
+  },
+  {
+    "code": "mk",
+    "nameHr": "Sjeverna Makedonija",
+    "nameEn": "North Macedonia",
+    "aliases": [
+      "Makedonija",
+      "Republika Sjeverna Makedonija"
+    ],
+    "region": "europe",
+    "subregion": "Southeast Europe",
+    "population": 1820909,
+    "twins": []
+  },
+  {
+    "code": "ml",
+    "nameHr": "Mali",
+    "nameEn": "Mali",
+    "aliases": [
+      "Republika Mali"
+    ],
+    "region": "africa",
+    "subregion": "Western Africa",
+    "population": 25198821,
+    "twins": [
+      "gn",
+      "sn"
+    ]
+  },
+  {
+    "code": "mm",
+    "nameHr": "Mijanmar",
+    "nameEn": "Myanmar",
+    "aliases": [
+      "Burma",
+      "Republika Unije Mijanmar"
+    ],
+    "region": "asia",
+    "subregion": "South-Eastern Asia",
+    "population": 54850648,
+    "twins": []
+  },
+  {
+    "code": "mn",
+    "nameHr": "Mongolija",
+    "nameEn": "Mongolia",
+    "aliases": [],
+    "region": "asia",
+    "subregion": "Eastern Asia",
+    "population": 3568978,
+    "twins": []
+  },
+  {
+    "code": "mr",
+    "nameHr": "Mauretanija",
+    "nameEn": "Mauritania",
+    "aliases": [
+      "Islamska Republika Mauritanija",
+      "Mauritanija"
+    ],
+    "region": "africa",
+    "subregion": "Western Africa",
+    "population": 5315065,
+    "twins": []
+  },
+  {
+    "code": "mt",
+    "nameHr": "Malta",
+    "nameEn": "Malta",
+    "aliases": [
+      "Republika Malta"
+    ],
+    "region": "europe",
+    "subregion": "Southern Europe",
+    "population": 579704,
+    "twins": []
+  },
+  {
+    "code": "mu",
+    "nameHr": "Mauricijus",
+    "nameEn": "Mauritius",
+    "aliases": [
+      "Republika Mauricijus"
+    ],
+    "region": "africa",
+    "subregion": "Eastern Africa",
+    "population": 1243741,
+    "twins": []
+  },
+  {
+    "code": "mv",
+    "nameHr": "Maldivi",
+    "nameEn": "Maldives",
+    "aliases": [
+      "Republika Maldivi"
+    ],
+    "region": "asia",
+    "subregion": "Southern Asia",
+    "population": 529676,
+    "twins": []
+  },
+  {
+    "code": "mw",
+    "nameHr": "Malavi",
+    "nameEn": "Malawi",
+    "aliases": [
+      "Republika Malavi"
+    ],
+    "region": "africa",
+    "subregion": "Eastern Africa",
+    "population": 22216120,
+    "twins": []
+  },
+  {
+    "code": "mx",
+    "nameHr": "Meksiko",
+    "nameEn": "Mexico",
+    "aliases": [
+      "Sjedinjene Meksičke Države"
+    ],
+    "region": "americas",
+    "subregion": "North America",
+    "population": 131946900,
+    "twins": [
+      "it"
+    ]
+  },
+  {
+    "code": "my",
+    "nameHr": "Malezija",
+    "nameEn": "Malaysia",
+    "aliases": [],
+    "region": "asia",
+    "subregion": "South-Eastern Asia",
+    "population": 35977838,
+    "twins": []
+  },
+  {
+    "code": "mz",
+    "nameHr": "Mozambik",
+    "nameEn": "Mozambique",
+    "aliases": [
+      "Republika Mozambiku"
+    ],
+    "region": "africa",
+    "subregion": "Eastern Africa",
+    "population": 35631653,
+    "twins": []
+  },
+  {
+    "code": "na",
+    "nameHr": "Namibija",
+    "nameEn": "Namibia",
+    "aliases": [
+      "Republika Namibija"
+    ],
+    "region": "africa",
+    "subregion": "Southern Africa",
+    "population": 3092816,
+    "twins": []
+  },
+  {
+    "code": "ne",
+    "nameHr": "Niger",
+    "nameEn": "Niger",
+    "aliases": [
+      "Republika Niger"
+    ],
+    "region": "africa",
+    "subregion": "Western Africa",
+    "population": 27917831,
+    "twins": [
+      "in"
+    ]
+  },
+  {
+    "code": "ng",
+    "nameHr": "Nigerija",
+    "nameEn": "Nigeria",
+    "aliases": [
+      "Savezna Republika Nigerija"
+    ],
+    "region": "africa",
+    "subregion": "Western Africa",
+    "population": 237527782,
+    "twins": []
+  },
+  {
+    "code": "ni",
+    "nameHr": "Nikaragva",
+    "nameEn": "Nicaragua",
+    "aliases": [
+      "Republika Nikaragva"
+    ],
+    "region": "americas",
+    "subregion": "Central America",
+    "population": 7007502,
+    "twins": [
+      "hn",
+      "sv"
+    ]
+  },
+  {
+    "code": "nl",
+    "nameHr": "Nizozemska",
+    "nameEn": "Netherlands",
+    "aliases": [
+      "Holandija"
+    ],
+    "region": "europe",
+    "subregion": "Western Europe",
+    "population": 18087633,
+    "twins": [
+      "lu"
+    ]
+  },
+  {
+    "code": "no",
+    "nameHr": "Norveška",
+    "nameEn": "Norway",
+    "aliases": [
+      "Kraljevina Norveška"
+    ],
+    "region": "europe",
+    "subregion": "Northern Europe",
+    "population": 5610870,
+    "twins": []
+  },
+  {
+    "code": "np",
+    "nameHr": "Nepal",
+    "nameEn": "Nepal",
+    "aliases": [
+      "Savezna Demokratska Republika Nepal"
+    ],
+    "region": "asia",
+    "subregion": "Southern Asia",
+    "population": 29618118,
+    "twins": []
+  },
+  {
+    "code": "nr",
+    "nameHr": "Nauru",
+    "nameEn": "Nauru",
+    "aliases": [
+      "Republika Nauru"
+    ],
+    "region": "oceania",
+    "subregion": "Micronesia",
+    "population": 12025,
+    "twins": []
+  },
+  {
+    "code": "nz",
+    "nameHr": "Novi Zeland",
+    "nameEn": "New Zealand",
+    "aliases": [],
+    "region": "oceania",
+    "subregion": "Australia and New Zealand",
+    "population": 5324700,
+    "twins": [
+      "au"
+    ]
+  },
+  {
+    "code": "om",
+    "nameHr": "Oman",
+    "nameEn": "Oman",
+    "aliases": [
+      "Sultanat Oman"
+    ],
+    "region": "asia",
+    "subregion": "Western Asia",
+    "population": 5494691,
+    "twins": []
+  },
+  {
+    "code": "pa",
+    "nameHr": "Panama",
+    "nameEn": "Panama",
+    "aliases": [
+      "Republika Panama"
+    ],
+    "region": "americas",
+    "subregion": "Central America",
+    "population": 4571189,
+    "twins": []
+  },
+  {
+    "code": "pe",
+    "nameHr": "Peru",
+    "nameEn": "Peru",
+    "aliases": [
+      "Republika Peru"
+    ],
+    "region": "americas",
+    "subregion": "South America",
+    "population": 34576665,
+    "twins": []
+  },
+  {
+    "code": "pg",
+    "nameHr": "Papua Nova Gvineja",
+    "nameEn": "Papua New Guinea",
+    "aliases": [
+      "Nezavisna Država Papui Novoj Gvineji"
+    ],
+    "region": "oceania",
+    "subregion": "Melanesia",
+    "population": 10762817,
+    "twins": []
+  },
+  {
+    "code": "ph",
+    "nameHr": "Filipini",
+    "nameEn": "Philippines",
+    "aliases": [
+      "Republika Filipini"
+    ],
+    "region": "asia",
+    "subregion": "South-Eastern Asia",
+    "population": 116786962,
+    "twins": []
+  },
+  {
+    "code": "pk",
+    "nameHr": "Pakistan",
+    "nameEn": "Pakistan",
+    "aliases": [
+      "Islamska Republika Pakistan"
+    ],
+    "region": "asia",
+    "subregion": "Southern Asia",
+    "population": 255219554,
+    "twins": []
+  },
+  {
+    "code": "pl",
+    "nameHr": "Poljska",
+    "nameEn": "Poland",
+    "aliases": [
+      "Republika Poljska"
+    ],
+    "region": "europe",
+    "subregion": "Central Europe",
+    "population": 36435861,
+    "twins": []
+  },
+  {
+    "code": "ps",
+    "nameHr": "Palestina",
+    "nameEn": "Palestine",
+    "aliases": [
+      "State of Palestine"
+    ],
+    "region": "asia",
+    "subregion": "Western Asia",
+    "population": 5413596,
+    "twins": [
+      "jo"
+    ]
+  },
+  {
+    "code": "pt",
+    "nameHr": "Portugal",
+    "nameEn": "Portugal",
+    "aliases": [
+      "Portugalska Republika"
+    ],
+    "region": "europe",
+    "subregion": "Southern Europe",
+    "population": 10804871,
+    "twins": []
+  },
+  {
+    "code": "pw",
+    "nameHr": "Palau",
+    "nameEn": "Palau",
+    "aliases": [
+      "Republika Palau"
+    ],
+    "region": "oceania",
+    "subregion": "Micronesia",
+    "population": 17663,
+    "twins": []
+  },
+  {
+    "code": "py",
+    "nameHr": "Paragvaj",
+    "nameEn": "Paraguay",
+    "aliases": [
+      "Republika Paragvaj"
+    ],
+    "region": "americas",
+    "subregion": "South America",
+    "population": 7013078,
+    "twins": []
+  },
+  {
+    "code": "qa",
+    "nameHr": "Katar",
+    "nameEn": "Qatar",
+    "aliases": [
+      "Država Katar"
+    ],
+    "region": "asia",
+    "subregion": "Western Asia",
+    "population": 2972215,
+    "twins": [
+      "bh"
+    ]
+  },
+  {
+    "code": "ro",
+    "nameHr": "Rumunjska",
+    "nameEn": "Romania",
+    "aliases": [
+      "Rumunija"
+    ],
+    "region": "europe",
+    "subregion": "Southeast Europe",
+    "population": 19020271,
+    "twins": [
+      "ad",
+      "md",
+      "td"
+    ]
+  },
+  {
+    "code": "rs",
+    "nameHr": "Srbija",
+    "nameEn": "Serbia",
+    "aliases": [
+      "Republika Srbija"
+    ],
+    "region": "europe",
+    "subregion": "Southeast Europe",
+    "population": 6549143,
+    "twins": []
+  },
+  {
+    "code": "ru",
+    "nameHr": "Rusija",
+    "nameEn": "Russia",
+    "aliases": [
+      "Ruska Federacija"
+    ],
+    "region": "europe",
+    "subregion": "Eastern Europe",
+    "population": 143513328,
+    "twins": [
+      "si",
+      "sk"
+    ]
+  },
+  {
+    "code": "rw",
+    "nameHr": "Ruanda",
+    "nameEn": "Rwanda",
+    "aliases": [
+      "Republika Ruandi"
+    ],
+    "region": "africa",
+    "subregion": "Eastern Africa",
+    "population": 14569341,
+    "twins": []
+  },
+  {
+    "code": "sa",
+    "nameHr": "Saudijska Arabija",
+    "nameEn": "Saudi Arabia",
+    "aliases": [
+      "Kraljevina Saudijska Arabija"
+    ],
+    "region": "asia",
+    "subregion": "Western Asia",
+    "population": 36973555,
+    "twins": []
+  },
+  {
+    "code": "sb",
+    "nameHr": "Salomonovi Otoci",
+    "nameEn": "Solomon Islands",
+    "aliases": [
+      "Solomonski Otoci"
+    ],
+    "region": "oceania",
+    "subregion": "Melanesia",
+    "population": 838645,
+    "twins": []
+  },
+  {
+    "code": "sc",
+    "nameHr": "Sejšeli",
+    "nameEn": "Seychelles",
+    "aliases": [
+      "Republika Sejšeli"
+    ],
+    "region": "africa",
+    "subregion": "Eastern Africa",
+    "population": 122730,
+    "twins": []
+  },
+  {
+    "code": "sd",
+    "nameHr": "Sudan",
+    "nameEn": "Sudan",
+    "aliases": [
+      "Republika Sudan"
+    ],
+    "region": "africa",
+    "subregion": "Northern Africa",
+    "population": 51662147,
+    "twins": []
+  },
+  {
+    "code": "se",
+    "nameHr": "Švedska",
+    "nameEn": "Sweden",
+    "aliases": [
+      "Kraljevina Švedska"
+    ],
+    "region": "europe",
+    "subregion": "Northern Europe",
+    "population": 10596620,
+    "twins": []
+  },
+  {
+    "code": "sg",
+    "nameHr": "Singapur",
+    "nameEn": "Singapore",
+    "aliases": [
+      "Republika Singapur"
+    ],
+    "region": "asia",
+    "subregion": "South-Eastern Asia",
+    "population": 6111175,
+    "twins": []
+  },
+  {
+    "code": "si",
+    "nameHr": "Slovenija",
+    "nameEn": "Slovenia",
+    "aliases": [
+      "Republika Slovenija"
+    ],
+    "region": "europe",
+    "subregion": "Central Europe",
+    "population": 2130986,
+    "twins": [
+      "ru",
+      "sk"
+    ]
+  },
+  {
+    "code": "sk",
+    "nameHr": "Slovačka",
+    "nameEn": "Slovakia",
+    "aliases": [
+      "slovačka"
+    ],
+    "region": "europe",
+    "subregion": "Central Europe",
+    "population": 5413813,
+    "twins": [
+      "ru",
+      "si"
+    ]
+  },
+  {
+    "code": "sl",
+    "nameHr": "Sijera Leone",
+    "nameEn": "Sierra Leone",
+    "aliases": [
+      "Republika Sijera Leone"
+    ],
+    "region": "africa",
+    "subregion": "Western Africa",
+    "population": 8819794,
+    "twins": []
+  },
+  {
+    "code": "sm",
+    "nameHr": "San Marino",
+    "nameEn": "San Marino",
+    "aliases": [
+      "Većina Serene Republika San Marino"
+    ],
+    "region": "europe",
+    "subregion": "Southern Europe",
+    "population": 34109,
+    "twins": []
+  },
+  {
+    "code": "sn",
+    "nameHr": "Senegal",
+    "nameEn": "Senegal",
+    "aliases": [
+      "Republika Senegal"
+    ],
+    "region": "africa",
+    "subregion": "Western Africa",
+    "population": 18931966,
+    "twins": [
+      "gn",
+      "ml"
+    ]
+  },
+  {
+    "code": "so",
+    "nameHr": "Somalija",
+    "nameEn": "Somalia",
+    "aliases": [
+      "Savezna Republika Somaliji"
+    ],
+    "region": "africa",
+    "subregion": "Eastern Africa",
+    "population": 19654739,
+    "twins": []
+  },
+  {
+    "code": "sr",
+    "nameHr": "Surinam",
+    "nameEn": "Suriname",
+    "aliases": [
+      "Republika Surinam"
+    ],
+    "region": "americas",
+    "subregion": "South America",
+    "population": 639850,
+    "twins": []
+  },
+  {
+    "code": "ss",
+    "nameHr": "Južni Sudan",
+    "nameEn": "South Sudan",
+    "aliases": [
+      "Republika Južni Sudan"
+    ],
+    "region": "africa",
+    "subregion": "Middle Africa",
+    "population": 12188788,
+    "twins": []
+  },
+  {
+    "code": "st",
+    "nameHr": "Sveti Toma i Princip",
+    "nameEn": "São Tomé and Príncipe",
+    "aliases": [
+      "Demokratska Republika São Tome i Principe"
+    ],
+    "region": "africa",
+    "subregion": "Middle Africa",
+    "population": 240254,
+    "twins": []
+  },
+  {
+    "code": "sv",
+    "nameHr": "Salvador",
+    "nameEn": "El Salvador",
+    "aliases": [
+      "El Salvador",
+      "Republika El Salvador"
+    ],
+    "region": "americas",
+    "subregion": "Central America",
+    "population": 6365503,
+    "twins": [
+      "hn",
+      "ni"
+    ]
+  },
+  {
+    "code": "sy",
+    "nameHr": "Sirija",
+    "nameEn": "Syria",
+    "aliases": [
+      "Sirijska Arapska Republika"
+    ],
+    "region": "asia",
+    "subregion": "Western Asia",
+    "population": 25620427,
+    "twins": [
+      "eg",
+      "iq",
+      "ye"
+    ]
+  },
+  {
+    "code": "sz",
+    "nameHr": "Esvatini",
+    "nameEn": "Eswatini",
+    "aliases": [
+      "Svazi",
+      "Kraljevina eSwatini"
+    ],
+    "region": "africa",
+    "subregion": "Southern Africa",
+    "population": 1256174,
+    "twins": []
+  },
+  {
+    "code": "td",
+    "nameHr": "Čad",
+    "nameEn": "Chad",
+    "aliases": [
+      "Čadu"
+    ],
+    "region": "africa",
+    "subregion": "Middle Africa",
+    "population": 21003705,
+    "twins": [
+      "ad",
+      "md",
+      "ro"
+    ]
+  },
+  {
+    "code": "tg",
+    "nameHr": "Togo",
+    "nameEn": "Togo",
+    "aliases": [
+      "Togolese Republika"
+    ],
+    "region": "africa",
+    "subregion": "Western Africa",
+    "population": 8591626,
+    "twins": []
+  },
+  {
+    "code": "th",
+    "nameHr": "Tajland",
+    "nameEn": "Thailand",
+    "aliases": [
+      "Kraljevina Tajland"
+    ],
+    "region": "asia",
+    "subregion": "South-Eastern Asia",
+    "population": 71619863,
+    "twins": []
+  },
+  {
+    "code": "tj",
+    "nameHr": "Tadžikistan",
+    "nameEn": "Tajikistan",
+    "aliases": [
+      "Republika Tadžikistan",
+      "Tađikistan"
+    ],
+    "region": "asia",
+    "subregion": "Central Asia",
+    "population": 10786734,
+    "twins": []
+  },
+  {
+    "code": "tl",
+    "nameHr": "Istočni Timor",
+    "nameEn": "Timor-Leste",
+    "aliases": [
+      "Timor-Leste",
+      "Demokratska Republika Timor-Leste"
+    ],
+    "region": "asia",
+    "subregion": "South-Eastern Asia",
+    "population": 1418517,
+    "twins": []
+  },
+  {
+    "code": "tm",
+    "nameHr": "Turkmenistan",
+    "nameEn": "Turkmenistan",
+    "aliases": [],
+    "region": "asia",
+    "subregion": "Central Asia",
+    "population": 7618847,
+    "twins": []
+  },
+  {
+    "code": "tn",
+    "nameHr": "Tunis",
+    "nameEn": "Tunisia",
+    "aliases": [
+      "Tunizija",
+      "Tuniski Republika"
+    ],
+    "region": "africa",
+    "subregion": "Northern Africa",
+    "population": 12348573,
+    "twins": []
+  },
+  {
+    "code": "to",
+    "nameHr": "Tonga",
+    "nameEn": "Tonga",
+    "aliases": [
+      "Kraljevina Tonga"
+    ],
+    "region": "oceania",
+    "subregion": "Polynesia",
+    "population": 103742,
+    "twins": []
+  },
+  {
+    "code": "tr",
+    "nameHr": "Turska",
+    "nameEn": "Türkiye",
+    "aliases": [
+      "Republika Turska"
+    ],
+    "region": "asia",
+    "subregion": "Western Asia",
+    "population": 85878556,
+    "twins": []
+  },
+  {
+    "code": "tt",
+    "nameHr": "Trinidad i Tobago",
+    "nameEn": "Trinidad and Tobago",
+    "aliases": [
+      "Republika Trinidad i Tobago"
+    ],
+    "region": "americas",
+    "subregion": "Caribbean",
+    "population": 1367764,
+    "twins": []
+  },
+  {
+    "code": "tv",
+    "nameHr": "Tuvalu",
+    "nameEn": "Tuvalu",
+    "aliases": [],
+    "region": "oceania",
+    "subregion": "Polynesia",
+    "population": 9492,
+    "twins": []
+  },
+  {
+    "code": "tw",
+    "nameHr": "Tajvan",
+    "nameEn": "Taiwan",
+    "aliases": [
+      "Republika Kina"
+    ],
+    "region": "asia",
+    "subregion": "Eastern Asia",
+    "population": 23400000,
+    "twins": [
+      "ws"
+    ]
+  },
+  {
+    "code": "tz",
+    "nameHr": "Tanzanija",
+    "nameEn": "Tanzania",
+    "aliases": [
+      "Ujedinjena Republika Tanzanija"
+    ],
+    "region": "africa",
+    "subregion": "Eastern Africa",
+    "population": 70545865,
+    "twins": []
+  },
+  {
+    "code": "ua",
+    "nameHr": "Ukrajina",
+    "nameEn": "Ukraine",
+    "aliases": [],
+    "region": "europe",
+    "subregion": "Eastern Europe",
+    "population": 38980376,
+    "twins": []
+  },
+  {
+    "code": "ug",
+    "nameHr": "Uganda",
+    "nameEn": "Uganda",
+    "aliases": [
+      "Republika Uganda"
+    ],
+    "region": "africa",
+    "subregion": "Eastern Africa",
+    "population": 51384894,
+    "twins": []
+  },
+  {
+    "code": "us",
+    "nameHr": "Sjedinjene Američke Države",
+    "nameEn": "United States",
+    "aliases": [
+      "SAD",
+      "Amerika",
+      "USA",
+      "Sjedinjene Države Amerike"
+    ],
+    "region": "americas",
+    "subregion": "North America",
+    "population": 341784857,
+    "twins": []
+  },
+  {
+    "code": "uy",
+    "nameHr": "Urugvaj",
+    "nameEn": "Uruguay",
+    "aliases": [
+      "Orijentalna Republika Urugvaj"
+    ],
+    "region": "americas",
+    "subregion": "South America",
+    "population": 3384688,
+    "twins": []
+  },
+  {
+    "code": "uz",
+    "nameHr": "Uzbekistan",
+    "nameEn": "Uzbekistan",
+    "aliases": [
+      "Republika Uzbekistan"
+    ],
+    "region": "asia",
+    "subregion": "Central Asia",
+    "population": 37053428,
+    "twins": []
+  },
+  {
+    "code": "va",
+    "nameHr": "Vatikan",
+    "nameEn": "Vatican City",
+    "aliases": [
+      "Sveta Stolica",
+      "Država Vatikanskoga Grada"
+    ],
+    "region": "europe",
+    "subregion": "Southern Europe",
+    "population": 800,
+    "twins": []
+  },
+  {
+    "code": "vc",
+    "nameHr": "Sveti Vincent i Grenadini",
+    "nameEn": "Saint Vincent and the Grenadines",
+    "aliases": [],
+    "region": "americas",
+    "subregion": "Caribbean",
+    "population": 99924,
+    "twins": []
+  },
+  {
+    "code": "ve",
+    "nameHr": "Venezuela",
+    "nameEn": "Venezuela",
+    "aliases": [
+      "BOLIVARIJANSKA Republika Venezuela"
+    ],
+    "region": "americas",
+    "subregion": "South America",
+    "population": 28516896,
+    "twins": []
+  },
+  {
+    "code": "vn",
+    "nameHr": "Vijetnam",
+    "nameEn": "Vietnam",
+    "aliases": [
+      "Socijalistička Republika Vijetnam"
+    ],
+    "region": "asia",
+    "subregion": "South-Eastern Asia",
+    "population": 101598527,
+    "twins": []
+  },
+  {
+    "code": "vu",
+    "nameHr": "Vanuatu",
+    "nameEn": "Vanuatu",
+    "aliases": [
+      "Republika Vanuatu"
+    ],
+    "region": "oceania",
+    "subregion": "Melanesia",
+    "population": 335169,
+    "twins": []
+  },
+  {
+    "code": "ws",
+    "nameHr": "Samoa",
+    "nameEn": "Samoa",
+    "aliases": [
+      "Nezavisna Država Samoa"
+    ],
+    "region": "oceania",
+    "subregion": "Polynesia",
+    "population": 219306,
+    "twins": [
+      "tw"
+    ]
+  },
+  {
+    "code": "xk",
+    "nameHr": "Kosovo",
+    "nameEn": "Kosovo",
+    "aliases": [
+      "Republika Kosovo"
+    ],
+    "region": "europe",
+    "subregion": "Southeast Europe",
+    "population": 1576876,
+    "twins": []
+  },
+  {
+    "code": "ye",
+    "nameHr": "Jemen",
+    "nameEn": "Yemen",
+    "aliases": [
+      "Republika Jemen"
+    ],
+    "region": "asia",
+    "subregion": "Western Asia",
+    "population": 41773878,
+    "twins": [
+      "eg",
+      "iq",
+      "sy"
+    ]
+  },
+  {
+    "code": "za",
+    "nameHr": "Južnoafrička Republika",
+    "nameEn": "South Africa",
+    "aliases": [
+      "JAR"
+    ],
+    "region": "africa",
+    "subregion": "Southern Africa",
+    "population": 64747319,
+    "twins": []
+  },
+  {
+    "code": "zm",
+    "nameHr": "Zambija",
+    "nameEn": "Zambia",
+    "aliases": [
+      "Republika Zambija"
+    ],
+    "region": "africa",
+    "subregion": "Eastern Africa",
+    "population": 21913874,
+    "twins": []
+  },
+  {
+    "code": "zw",
+    "nameHr": "Zimbabve",
+    "nameEn": "Zimbabwe",
+    "aliases": [
+      "Republika Zimbabve"
+    ],
+    "region": "africa",
+    "subregion": "Eastern Africa",
+    "population": 16950795,
+    "twins": []
+  }
+]

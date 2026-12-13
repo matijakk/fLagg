@@ -1,0 +1,49 @@
+import type { Tier } from './types';
+
+export const TIER_MULTIPLIER: Readonly<Record<Tier, number>> = { 1: 1.0, 2: 1.2, 3: 1.5 };
+export const BASE_POINTS = 100;
+export const WRONG_PENALTY_MS = 3000;
+/** combo bonus kreće od (COMBO_THRESHOLD + 1). uzastopnog točnog */
+export const COMBO_THRESHOLD = 3;
+export const COMBO_STEP = 10;
+export const COMBO_MAX = 50;
+
+export function basePoints(tier: Tier): number {
+  return Math.round(BASE_POINTS * TIER_MULTIPLIER[tier]);
+}
+
+/** streak = broj uzastopnih točnih uključujući trenutni. */
+export function comboBonus(streak: number): number {
+  return Math.min(COMBO_MAX, Math.max(0, (streak - COMBO_THRESHOLD) * COMBO_STEP));
+}
+
+export interface ScoreState {
+  score: number;
+  streak: number;
+  correct: number;
+  wrong: number;
+}
+
+export const initialScore = (): ScoreState => ({ score: 0, streak: 0, correct: 0, wrong: 0 });
+
+export function applyAnswer(
+  state: ScoreState,
+  correct: boolean,
+  tier: Tier,
+): { state: ScoreState; points: number } {
+  if (!correct) {
+    return { state: { ...state, streak: 0, wrong: state.wrong + 1 }, points: 0 };
+  }
+  const streak = state.streak + 1;
+  const points = basePoints(tier) + comboBonus(streak);
+  return {
+    state: { score: state.score + points, streak, correct: state.correct + 1, wrong: state.wrong },
+    points,
+  };
+}
+
+/** Točnost u postocima (cijeli broj); 0 ako nema odgovora. */
+export function accuracy(correct: number, wrong: number): number {
+  const total = correct + wrong;
+  return total === 0 ? 0 : Math.round((correct / total) * 100);
+}

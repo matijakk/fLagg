@@ -1,0 +1,14 @@
+{
+  "name": "fLagg — pogodi zastavu",
+  "short_name": "fLagg",
+  "description": "Igra pogađanja zastava: dnevni izazov i slobodna igra.",
+  "lang": "hr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f5f2ea",
+  "theme_color": "#f5f2ea",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

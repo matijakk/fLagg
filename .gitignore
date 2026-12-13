@@ -1,0 +1,9 @@
+node_modules/
+dist/
+*.local
+.DS_Store
+Thumbs.db
+coverage/
+
+# lokalni izvor zastava (koristi ga scripts/build-data.mjs --src svg_zastave)
+svg_zastave/

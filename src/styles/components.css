@@ -1,0 +1,453 @@
+/* ---------- tipografija ---------- */
+.eyebrow {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+
+.eyebrow--split {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.display {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: clamp(2rem, 8vw, 2.75rem);
+  line-height: 1.08;
+  letter-spacing: -0.01em;
+  margin-top: var(--space-2);
+}
+
+.display::first-letter {
+  text-transform: uppercase;
+}
+
+.display__unit {
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--ink-2);
+  letter-spacing: 0;
+}
+
+.title {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: 1.625rem;
+  line-height: 1.15;
+  margin-top: var(--space-2);
+}
+
+.lede {
+  color: var(--ink-2);
+  margin-top: var(--space-3);
+  max-width: 34em;
+}
+
+.note {
+  color: var(--ink-3);
+  font-size: 0.875rem;
+  margin-top: var(--space-4);
+}
+
+/* ---------- wordmark ---------- */
+.wordmark {
+  font-family: var(--font-sans);
+  font-weight: 800;
+  font-size: 1.375rem;
+  letter-spacing: -0.035em;
+  text-decoration: none;
+  line-height: 1;
+}
+
+.wordmark__l {
+  color: var(--accent);
+}
+
+/* ---------- gumbi ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: var(--touch);
+  padding: 0 var(--space-5);
+  border: 1px solid var(--ink);
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--ink);
+  font-weight: 600;
+  font-size: 1rem;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color var(--dur) var(--ease),
+    color var(--dur) var(--ease),
+    transform var(--dur) var(--ease);
+}
+
+.btn:hover {
+  background: color-mix(in srgb, var(--ink) 6%, transparent);
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn--primary {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.btn--primary:hover {
+  background: color-mix(in srgb, var(--ink) 86%, var(--paper));
+}
+
+.btn--block {
+  width: 100%;
+  margin-top: var(--space-5);
+}
+
+.icon-btn {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin: -6px;
+  border: 0;
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+  transition: background-color var(--dur) var(--ease);
+}
+
+.icon-btn:hover {
+  background: color-mix(in srgb, var(--ink) 7%, transparent);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-top: var(--space-5);
+}
+
+.actions > * {
+  flex: 1 1 140px;
+}
+
+.badge {
+  display: inline-block;
+  margin-top: var(--space-3);
+  padding: 2px 8px;
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--radius);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--ink-2);
+}
+
+.badge--accent {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+/* ---------- zastava ---------- */
+.flag {
+  display: block;
+  aspect-ratio: 3 / 2;
+  width: 100%;
+}
+
+.flag img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  /* drop-shadow prati stvarni oblik zastave, ne okvir */
+  filter: drop-shadow(0 0 0.75px var(--flag-edge)) drop-shadow(0 1px 2px var(--flag-shadow));
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+/* ---------- izbor (radio) ---------- */
+.choice {
+  margin-top: var(--space-5);
+}
+
+.choice legend {
+  margin-bottom: var(--space-3);
+}
+
+.choice__items {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.choice--row .choice__items {
+  grid-template-columns: repeat(auto-fit, minmax(64px, 1fr));
+}
+
+.choice__item {
+  position: relative;
+  display: block;
+  cursor: pointer;
+}
+
+.choice__item input {
+  position: absolute;
+  opacity: 0;
+  inset: 0;
+  margin: 0;
+  cursor: pointer;
+}
+
+.choice__body {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: var(--touch);
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--radius);
+  background: var(--surface);
+  transition:
+    border-color var(--dur) var(--ease),
+    background-color var(--dur) var(--ease);
+}
+
+.choice--row .choice__body {
+  align-items: center;
+  padding: 0;
+}
+
+.choice__label {
+  font-weight: 600;
+}
+
+.choice__hint {
+  font-size: 0.875rem;
+  color: var(--ink-2);
+}
+
+.choice__item:hover .choice__body {
+  border-color: var(--ink-2);
+}
+
+.choice__item input:checked + .choice__body {
+  border-color: var(--ink);
+  box-shadow: inset 0 0 0 1px var(--ink);
+}
+
+.choice__item input:checked + .choice__body .choice__label::before {
+  content: '';
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-right: 8px;
+  vertical-align: 2px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.choice__item input:focus-visible + .choice__body {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+}
+
+/* ---------- dijelovi dnevnog izazova ---------- */
+.parts {
+  margin-top: var(--space-5);
+  border-top: 1px solid var(--rule);
+}
+
+.parts__item {
+  display: grid;
+  grid-template-columns: 28px 1fr auto;
+  align-items: baseline;
+  gap: var(--space-3);
+  padding: var(--space-3) 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.parts__num {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.parts__meta {
+  color: var(--ink-2);
+  font-size: 0.9375rem;
+}
+
+/* ---------- statistike ---------- */
+.stats-row,
+.stats-grid {
+  display: grid;
+  margin-top: var(--space-5);
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+}
+
+.block > .stats-grid:last-child {
+  border-bottom: 0;
+}
+
+.stats-row {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.stats-grid {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.stat {
+  padding: var(--space-3) var(--space-3) var(--space-3) 0;
+}
+
+.stats-row .stat + .stat {
+  padding-left: var(--space-3);
+  border-left: 1px solid var(--rule);
+}
+
+.stats-grid .stat:nth-child(even) {
+  padding-left: var(--space-3);
+  border-left: 1px solid var(--rule);
+}
+
+.stats-grid .stat:nth-child(n + 3) {
+  border-top: 1px solid var(--rule);
+}
+
+.stat__value {
+  font-family: var(--font-serif);
+  font-size: 1.625rem;
+  font-weight: 600;
+  line-height: 1.2;
+  margin-top: 2px;
+}
+
+.table-wrap {
+  overflow-x: auto;
+  margin-top: var(--space-3);
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+}
+
+.table th,
+.table td {
+  padding: var(--space-3) var(--space-2);
+  border-bottom: 1px solid var(--rule);
+  text-align: right;
+  white-space: nowrap;
+}
+
+.table th:first-child {
+  text-align: left;
+  padding-left: 0;
+  font-weight: 600;
+}
+
+.table thead th {
+  font-weight: 600;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  color: var(--ink-2);
+  border-bottom-color: var(--rule-strong);
+}
+
+/* ---------- promašene ---------- */
+.missed {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: var(--space-4) var(--space-4);
+  margin-top: var(--space-4);
+}
+
+.missed__item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.missed__item .flag {
+  padding: var(--space-2);
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+}
+
+.missed__name {
+  display: block;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.missed__picked {
+  display: block;
+  font-size: 0.8125rem;
+  color: var(--ink-2);
+}
+
+.missed--ranked {
+  grid-template-columns: 1fr;
+  gap: 0;
+  border-top: 1px solid var(--rule);
+}
+
+.missed--ranked .missed__item {
+  flex-direction: row;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-2) 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.missed--ranked .flag {
+  width: 56px;
+  padding: 4px;
+  flex: none;
+}
+
+.missed--ranked .missed__text {
+  flex: 1;
+}
+
+.missed__count {
+  color: var(--ink-2);
+}
+
+/* ---------- toast ---------- */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(var(--space-5) + env(safe-area-inset-bottom));
+  transform: translate(-50%, 8px);
+  padding: var(--space-3) var(--space-5);
+  border-radius: var(--radius);
+  background: var(--ink);
+  color: var(--paper);
+  font-weight: 600;
+  font-size: 0.9375rem;
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity var(--dur) var(--ease),
+    transform var(--dur) var(--ease);
+  z-index: 10;
+}
+
+.toast.is-visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}

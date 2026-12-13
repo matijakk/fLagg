@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="hr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>fLagg — pogodi zastavu</title>
+    <meta name="description" content="fLagg: igra pogađanja zastava. Dnevni izazov i slobodna igra." />
+    <meta name="theme-color" content="#f5f2ea" />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <script>
+      // tema prije prvog iscrtavanja (bez bljeska)
+      (function () {
+        var p = null;
+        try {
+          p = JSON.parse(localStorage.getItem('flagg:v1:prefs') || '{}').theme;
+        } catch (e) {}
+        var t =
+          p === 'light' || p === 'dark'
+            ? p
+            : window.matchMedia('(prefers-color-scheme: dark)').matches
+              ? 'dark'
+              : 'light';
+        document.documentElement.setAttribute('data-theme', t);
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="app"></div>
+    <noscript>fLagg treba JavaScript.</noscript>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
